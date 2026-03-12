@@ -1,0 +1,2187 @@
+/**
+ * Masjid Annur - Main Stylesheet
+ * Responsive design with modern aesthetics
+ */
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+  --primary-color: #1a5f4a;
+  --primary-dark: #124a39;
+  --primary-light: #2d8b6e;
+  --secondary-color: #d4a574;
+  --secondary-dark: #b88a5e;
+  --accent-color: #f5f0e8;
+  --text-dark: #2c3e50;
+  --text-light: #5a6c7d;
+  --text-muted: #8b9aa8;
+  --white: #ffffff;
+  --light-bg: #f8f9fa;
+  --border-color: #e0e6ed;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --transition: all 0.3s ease;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--white);
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p {
+  margin-bottom: 1rem;
+}
+
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  color: var(--white);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: var(--white);
+}
+
+.btn-secondary:hover {
+  background-color: var(--secondary-dark);
+  color: var(--white);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--white);
+  box-shadow: var(--shadow-sm);
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.navbar-brand i {
+  font-size: 1.75rem;
+}
+
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navbar-menu a {
+  color: var(--text-dark);
+  font-weight: 500;
+  position: relative;
+}
+
+.navbar-menu a:hover,
+.navbar-menu a.active {
+  color: var(--primary-color);
+}
+
+.navbar-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: var(--transition);
+}
+
+.navbar-menu a:hover::after,
+.navbar-menu a.active::after {
+  width: 100%;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--white);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-md);
+  padding: 10px 0;
+  min-width: 180px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: var(--transition);
+  list-style: none;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 20px;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--light-bg);
+}
+
+/* Mobile Toggle */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.navbar-toggle span {
+  width: 25px;
+  height: 3px;
+  background-color: var(--primary-color);
+  transition: var(--transition);
+}
+
+.navbar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.hero-slider {
+  position: relative;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+}
+
+.slide-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--white);
+  max-width: 800px;
+  padding: 0 20px;
+  z-index: 2;
+}
+
+.slide-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.slide-content p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Slider Controls */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255,255,255,0.2);
+  color: var(--white);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: var(--transition);
+  z-index: 10;
+}
+
+.slider-btn:hover {
+  background-color: rgba(255,255,255,0.4);
+}
+
+.slider-btn.prev { left: 20px; }
+.slider-btn.next { right: 20px; }
+
+.slider-indicators {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.slider-indicators span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.slider-indicators span.active {
+  background-color: var(--white);
+}
+
+/* ============================================
+   PRAYER SECTION
+   ============================================ */
+.prayer-section {
+  background-color: var(--primary-color);
+  padding: 40px 0;
+  margin-top: -70px;
+  position: relative;
+  z-index: 100;
+}
+
+.prayer-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.prayer-card {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 25px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.prayer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.prayer-icon {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.prayer-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.prayer-time {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.iqamah-time {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  margin-bottom: 0;
+  color: var(--primary-color);
+}
+
+.section-header h2 i {
+  margin-right: 10px;
+}
+
+/* Announcements Section */
+.announcements-section {
+  padding: 80px 0;
+  background-color: var(--light-bg);
+}
+
+.announcements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.announcement-card {
+  display: flex;
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.announcement-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.announcement-date {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 20px;
+  text-align: center;
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.announcement-date .day {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.announcement-date .month {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.announcement-content {
+  padding: 20px;
+  flex: 1;
+}
+
+.announcement-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.announcement-content p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* Kajian Section */
+.kajian-section {
+  padding: 80px 0;
+}
+
+.kajian-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.kajian-card {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.kajian-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-5px);
+}
+
+.kajian-image {
+  height: 150px;
+  background-color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 3rem;
+}
+
+.kajian-content {
+  padding: 20px;
+}
+
+.kajian-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.kajian-badge.routine {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.kajian-badge.special {
+  background-color: #fff3e0;
+  color: #ef6c00;
+}
+
+.kajian-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.kajian-speaker,
+.kajian-datetime,
+.kajian-location {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-bottom: 5px;
+}
+
+.kajian-speaker i,
+.kajian-datetime i,
+.kajian-location i {
+  width: 20px;
+  color: var(--primary-color);
+}
+
+/* Features Section */
+.features-section {
+  padding: 80px 0;
+  background-color: var(--light-bg);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 30px;
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 20px;
+}
+
+.feature-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: var(--white);
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.cta-buttons .btn-primary {
+  background-color: var(--white);
+  color: var(--primary-color);
+}
+
+.cta-buttons .btn-secondary {
+  background-color: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+.page-header {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: var(--white);
+  padding: 120px 0 60px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.page-header h1 i {
+  margin-right: 10px;
+}
+
+.breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.breadcrumb a {
+  color: rgba(255,255,255,0.8);
+}
+
+.breadcrumb a:hover {
+  color: var(--white);
+}
+
+.breadcrumb .active {
+  color: var(--white);
+}
+
+/* ============================================
+   PRAYER TIMES PAGE
+   ============================================ */
+.prayer-times-page {
+  padding: 60px 0;
+}
+
+.prayer-intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.prayer-intro h2 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.current-date {
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.prayer-table-container {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.prayer-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prayer-table th,
+.prayer-table td {
+  padding: 20px;
+  text-align: left;
+}
+
+.prayer-table th {
+  background-color: var(--primary-color);
+  color: var(--white);
+  font-weight: 500;
+}
+
+.prayer-table tr:nth-child(even) {
+  background-color: var(--light-bg);
+}
+
+.prayer-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prayer-name i {
+  color: var(--primary-color);
+  font-size: 1.25rem;
+}
+
+.time-cell {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.prayer-status {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.prayer-status.upcoming {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.prayer-status.now {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.prayer-status.past {
+  background-color: #f5f5f5;
+  color: #9e9e9e;
+}
+
+/* Countdown Section */
+.countdown-section {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 40px;
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.countdown-section h3 {
+  margin-bottom: 20px;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.countdown-item {
+  text-align: center;
+}
+
+.countdown-value {
+  display: block;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.next-prayer {
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+/* Today's Imam Section */
+.today-imam-section {
+  padding: 60px 0;
+  background-color: var(--light-bg);
+}
+
+.today-imam-section h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--primary-color);
+}
+
+.imam-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.imam-card {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 25px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.imam-prayer {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.imam-name {
+  color: var(--text-dark);
+}
+
+.imam-name i {
+  color: var(--secondary-color);
+  margin-right: 5px;
+}
+
+/* ============================================
+   IMAM SCHEDULE PAGE
+   ============================================ */
+.imam-schedule-page {
+  padding: 60px 0;
+}
+
+.section-intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-intro h2 {
+  color: var(--primary-color);
+}
+
+.day-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.day-tab {
+  padding: 12px 24px;
+  border: none;
+  background-color: var(--light-bg);
+  color: var(--text-dark);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.day-tab:hover,
+.day-tab.active {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.schedule-table-wrapper {
+  display: none;
+}
+
+.schedule-table-wrapper.active {
+  display: block;
+}
+
+.day-title {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+}
+
+.schedule-table-container {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 20px;
+  text-align: left;
+}
+
+.schedule-table th {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.schedule-table tr:nth-child(even) {
+  background-color: var(--light-bg);
+}
+
+.prayer-name-cell,
+.imam-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prayer-name-cell i {
+  color: var(--primary-color);
+}
+
+.imam-cell i {
+  color: var(--secondary-color);
+}
+
+/* Imam List Section */
+.imam-list-section {
+  padding: 60px 0;
+  background-color: var(--light-bg);
+}
+
+.imam-list-section h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--primary-color);
+}
+
+.imam-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.imam-profile-card {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.imam-avatar {
+  font-size: 4rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.imam-profile-card h3 {
+  margin-bottom: 5px;
+}
+
+.imam-profile-card p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   KAJIAN PAGE
+   ============================================ */
+.routine-kajian-section,
+.special-events-section {
+  padding: 60px 0;
+}
+
+.routine-kajian-section {
+  background-color: var(--light-bg);
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  color: var(--primary-color);
+}
+
+.kajian-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kajian-detail-card {
+  display: flex;
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.kajian-day-badge {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+}
+
+.kajian-day-badge .day {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.kajian-info {
+  padding: 20px;
+  flex: 1;
+}
+
+.kajian-info h3 {
+  margin-bottom: 10px;
+}
+
+.kajian-desc {
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.kajian-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.kajian-meta span {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.kajian-meta i {
+  color: var(--primary-color);
+  margin-right: 5px;
+}
+
+/* Events Grid */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.event-card {
+  display: flex;
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.event-date {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  padding: 25px;
+  text-align: center;
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.event-date .day {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.event-date .month {
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.event-date .year {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.event-content {
+  padding: 25px;
+  flex: 1;
+}
+
+.event-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: #fff3e0;
+  color: #ef6c00;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.event-content h3 {
+  margin-bottom: 10px;
+}
+
+.event-desc {
+  color: var(--text-light);
+  margin-bottom: 15px;
+}
+
+.event-meta p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-bottom: 5px;
+}
+
+.event-meta i {
+  color: var(--primary-color);
+  width: 20px;
+}
+
+/* Gallery */
+.past-events-section {
+  padding: 60px 0;
+  background-color: var(--light-bg);
+}
+
+.past-events-section h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--primary-color);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.gallery-item.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery-placeholder {
+  background-color: var(--primary-color);
+  height: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+}
+
+.gallery-item.large .gallery-placeholder {
+  min-height: 420px;
+}
+
+.gallery-placeholder i {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+/* Join CTA */
+.join-cta-section {
+  padding: 60px 0;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: var(--white);
+  padding: 60px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.cta-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.cta-box h2 {
+  margin-bottom: 15px;
+}
+
+.cta-box p {
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+/* ============================================
+   ABOUT PAGE
+   ============================================ */
+.about-section {
+  padding: 60px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-image .image-placeholder {
+  background-color: var(--primary-color);
+  height: 400px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 8rem;
+}
+
+.about-content h2 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.about-text {
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+
+.vision-mission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.vm-card {
+  background-color: var(--light-bg);
+  padding: 25px;
+  border-radius: var(--radius-md);
+}
+
+.vm-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.vm-card h3 i {
+  margin-right: 8px;
+}
+
+.vm-card p {
+  color: var(--text-light);
+  margin-bottom: 0;
+}
+
+/* Stats Section */
+.stats-section {
+  padding: 60px 0;
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.stat-card {
+  text-align: center;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  opacity: 0.8;
+}
+
+/* Facilities Section */
+.facilities-section {
+  padding: 60px 0;
+  background-color: var(--light-bg);
+}
+
+.facilities-section h2 {
+  color: var(--primary-color);
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.facility-card {
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.facility-icon {
+  width: 70px;
+  height: 70px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin: 0 auto 20px;
+}
+
+.facility-card h3 {
+  margin-bottom: 10px;
+}
+
+.facility-card p {
+  color: var(--text-light);
+  margin-bottom: 0;
+}
+
+/* Team Section */
+.team-section {
+  padding: 60px 0;
+}
+
+.team-section h2 {
+  color: var(--primary-color);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-avatar {
+  font-size: 5rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.team-card h3 {
+  margin-bottom: 5px;
+}
+
+.team-role {
+  color: var(--text-light);
+  margin-bottom: 0;
+}
+
+/* Gallery Section */
+.gallery-section {
+  padding: 60px 0;
+  background-color: var(--light-bg);
+}
+
+.gallery-section h2 {
+  color: var(--primary-color);
+}
+
+/* ============================================
+   CONTACT PAGE
+   ============================================ */
+.contact-section {
+  padding: 60px 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.contact-info h2,
+.contact-form-wrapper h2 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.contact-info > p {
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.info-icon {
+  width: 50px;
+  height: 50px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.info-content h3 {
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.info-content p {
+  color: var(--text-light);
+  margin-bottom: 0;
+}
+
+/* Social Section */
+.social-section h3 {
+  margin-bottom: 15px;
+}
+
+.social-links-large {
+  display: flex;
+  gap: 15px;
+}
+
+.social-link {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.25rem;
+  transition: var(--transition);
+}
+
+.social-link.facebook { background-color: #3b5998; }
+.social-link.instagram { background-color: #e4405f; }
+.social-link.youtube { background-color: #cd201f; }
+.social-link.whatsapp { background-color: #25d366; }
+
+.social-link:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+/* Contact Form */
+.contact-form-wrapper {
+  background-color: var(--white);
+  padding: 40px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.required {
+  color: #e74c3c;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.alert {
+  padding: 15px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.alert-success {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* Map Section */
+.map-section {
+  padding: 60px 0;
+  background-color: var(--light-bg);
+}
+
+.map-section h2 {
+  color: var(--primary-color);
+}
+
+.map-container {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+}
+
+.map-actions {
+  text-align: center;
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 60px 0;
+}
+
+.faq-section h2 {
+  color: var(--primary-color);
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.faq-question:hover {
+  color: var(--primary-color);
+}
+
+.faq-question i {
+  transition: var(--transition);
+}
+
+.faq-item.active .faq-question i {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px;
+}
+
+.faq-answer p {
+  padding-bottom: 20px;
+  color: var(--text-light);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background-color: var(--text-dark);
+  color: var(--white);
+  padding: 60px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.footer-section h3 i {
+  margin-right: 10px;
+  color: var(--secondary-color);
+}
+
+.footer-section p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul a {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+.footer-section ul a:hover {
+  color: var(--white);
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background-color: var(--primary-color);
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+.contact-list i {
+  color: var(--secondary-color);
+  margin-top: 3px;
+}
+
+.prayer-list-mini li {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  margin-bottom: 0;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.875rem;
+}
+
+.admin-link a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.875rem;
+}
+
+.admin-link a:hover {
+  color: var(--white);
+}
+
+/* ============================================
+   ERROR PAGE
+   ============================================ */
+.error-page {
+  padding: 120px 0;
+  text-align: center;
+}
+
+.error-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.error-icon {
+  font-size: 5rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.error-content h1 {
+  font-size: 6rem;
+  color: var(--primary-color);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.error-content h2 {
+  margin-bottom: 20px;
+}
+
+.error-content p {
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+
+.error-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+  .prayer-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .kajian-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .announcements-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-menu {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: calc(100vh - 70px);
+    background-color: var(--white);
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+    z-index: 1001;
+  }
+  
+  .navbar-menu.active {
+    left: 0;
+  }
+  
+  .navbar-toggle {
+    display: flex;
+  }
+  
+  .navbar-overlay.active {
+    display: block;
+  }
+  
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    padding-left: 20px;
+  }
+  
+  .slide-content h1 {
+    font-size: 2rem;
+  }
+  
+  .slide-content p {
+    font-size: 1rem;
+  }
+  
+  .prayer-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .kajian-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .imam-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .imam-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gallery-item.large {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  
+  .gallery-item.large .gallery-placeholder {
+    min-height: 200px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .vision-mission {
+    grid-template-columns: 1fr;
+  }
+  
+  .countdown-timer {
+    gap: 15px;
+  }
+  
+  .countdown-value {
+    font-size: 2rem;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+  }
+  
+  .error-actions {
+    flex-direction: column;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .prayer-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .imam-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .imam-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery-item.large {
+    grid-column: span 1;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .kajian-detail-card {
+    flex-direction: column;
+  }
+  
+  .kajian-day-badge {
+    padding: 15px;
+  }
+  
+  .event-card {
+    flex-direction: column;
+  }
+  
+  .event-date {
+    padding: 15px;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+  }
+  
+  .cta-box {
+    padding: 30px;
+  }
+}
+
+/* ============================================
+   MODAL STYLES
+   ============================================ */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  overflow: auto;
+}
+
+.modal-content {
+  background-color: var(--white);
+  margin: 5% auto;
+  padding: 30px;
+  border-radius: var(--radius-md);
+  max-width: 600px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal .close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.modal .close:hover {
+  color: var(--text-dark);
+}
+
+.modal h2 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  padding-right: 30px;
+}
+
+/* ============================================
+   IMAGE STYLES
+   ============================================ */
+.about-image img,
+.team-img,
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.about-image {
+  height: 400px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.team-avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  color: var(--white);
+  padding: 20px 15px 15px;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+  color: var(--primary-color);
+  opacity: 0.5;
+}
+
+/* ============================================
+   ANNOUNCEMENT & KAJIAN CARD HOVER
+   ============================================ */
+.announcement-card,
+.kajian-card {
+  transition: var(--transition);
+}
+
+.announcement-card:hover,
+.kajian-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}

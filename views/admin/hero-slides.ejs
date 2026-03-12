@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <%- include('partials/sidebar') %>
+  
+  <main class="main-content">
+    <%- include('partials/header') %>
+    
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-sliders-h"></i> <%= title %></h1>
+        <p>Kelola slider di halaman beranda</p>
+      </div>
+      
+      <div class="actions-bar">
+        <a href="/admin/hero-slides/form" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Tambah Slide
+        </a>
+      </div>
+      
+      <div class="content-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Gambar</th>
+                <th>Judul</th>
+                <th>Subtitle</th>
+                <th>Tombol</th>
+                <th>Urutan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof slides !== 'undefined' && slides.length > 0) { %>
+                <% slides.forEach(function(slide) { %>
+                  <tr data-id="<%= slide.id %>">
+                    <td>
+                      <% if (slide.image_url) { %>
+                        <img src="<%= slide.image_url %>" alt="" style="width: 100px; height: 60px; object-fit: cover; border-radius: 4px;">
+                      <% } else { %>
+                        <div style="width: 100px; height: 60px; background: #eee; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                          <i class="fas fa-image"></i>
+                        </div>
+                      <% } %>
+                    </td>
+                    <td><%= slide.title %></td>
+                    <td><%= slide.subtitle ? slide.subtitle.substring(0, 30) + '...' : '-' %></td>
+                    <td><%= slide.button_text || '-' %></td>
+                    <td><%= slide.display_order %></td>
+                    <td>
+                      <span class="badge <%= slide.is_active ? 'badge-success' : 'badge-secondary' %>">
+                        <%= slide.is_active ? 'Aktif' : 'Nonaktif' %>
+                      </span>
+                    </td>
+                    <td class="actions">
+                      <a href="/admin/hero-slides/form?id=<%= slide.id %>" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                      </a>
+                      <button class="btn btn-sm btn-danger" onclick="deleteSlide(<%= slide.id %>)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                <% }); %>
+              <% } else { %>
+                <tr>
+                  <td colspan="7" class="text-center">Belum ada slide</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    async function deleteSlide(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus slide ini?')) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/hero-slides/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (response.ok) {
+          alert('Slide berhasil dihapus!');
+          location.reload();
+        } else {
+          alert('Gagal menghapus slide');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    }
+  </script>
+</body>
+</html>

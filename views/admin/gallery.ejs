@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <%- include('partials/sidebar') %>
+  
+  <main class="main-content">
+    <%- include('partials/header') %>
+    
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-images"></i> <%= title %></h1>
+        <p>Kelola galeri foto masjid</p>
+      </div>
+      
+      <div class="actions-bar">
+        <a href="/admin/gallery/form" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Tambah Gambar
+        </a>
+      </div>
+      
+      <div class="content-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Gambar</th>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>Featured</th>
+                <th>Urutan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof images !== 'undefined' && images.length > 0) { %>
+                <% images.forEach(function(image) { %>
+                  <tr data-id="<%= image.id %>">
+                    <td>
+                      <% if (image.image_url) { %>
+                        <img src="<%= image.image_url %>" alt="" style="width: 80px; height: 50px; object-fit: cover; border-radius: 4px;">
+                      <% } else { %>
+                        <div style="width: 80px; height: 50px; background: #eee; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                          <i class="fas fa-image"></i>
+                        </div>
+                      <% } %>
+                    </td>
+                    <td><%= image.title || '-' %></td>
+                    <td><%= image.category %></td>
+                    <td>
+                      <span class="badge <%= image.is_featured ? 'badge-success' : 'badge-secondary' %>">
+                        <%= image.is_featured ? 'Ya' : 'Tidak' %>
+                      </span>
+                    </td>
+                    <td><%= image.display_order %></td>
+                    <td class="actions">
+                      <a href="/admin/gallery/form?id=<%= image.id %>" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                      </a>
+                      <button class="btn btn-sm btn-danger" onclick="deleteImage(<%= image.id %>)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                <% }); %>
+              <% } else { %>
+                <tr>
+                  <td colspan="6" class="text-center">Belum ada gambar di galeri</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    async function deleteImage(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus gambar ini?')) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/gallery/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (response.ok) {
+          alert('Gambar berhasil dihapus!');
+          location.reload();
+        } else {
+          alert('Gagal menghapus gambar');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    }
+  </script>
+</body>
+</html>

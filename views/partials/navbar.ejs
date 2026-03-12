@@ -1,0 +1,34 @@
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="/" class="navbar-brand">
+      <i class="fas fa-mosque"></i>
+      <span>Masjid Annur</span>
+    </a>
+    
+    <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <ul class="navbar-menu" id="navbarMenu">
+      <li><a href="/" class="<%= title === 'Beranda' ? 'active' : '' %>">Beranda</a></li>
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">
+          Jadwal <i class="fas fa-chevron-down"></i>
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="/jadwal-sholat">Jadwal Sholat</a></li>
+          <li><a href="/jadwal-imam">Jadwal Imam</a></li>
+        </ul>
+      </li>
+      <li><a href="/kajian" class="<%= title === 'Kajian & Kegiatan' ? 'active' : '' %>">Kajian</a></li>
+      <li><a href="/tentang" class="<%= title === 'Tentang Masjid' ? 'active' : '' %>">Tentang</a></li>
+      <li><a href="/kontak" class="<%= title === 'Kontak' ? 'active' : '' %>">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Overlay for mobile menu -->
+<div class="navbar-overlay" id="navbarOverlay"></div>

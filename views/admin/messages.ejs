@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-mosque"></i>
+      </div>
+      <h2>Masjid Annur</h2>
+      <p>Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="/admin">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/imam-schedules">
+            <i class="fas fa-user-tie"></i>
+            <span>Jadwal Imam</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/kajian">
+            <i class="fas fa-book-open"></i>
+            <span>Kajian</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/announcements">
+            <i class="fas fa-bullhorn"></i>
+            <span>Pengumuman</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="/admin/messages">
+            <i class="fas fa-envelope"></i>
+            <span>Pesan</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/settings">
+            <i class="fas fa-cog"></i>
+            <span>Pengaturan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="/admin/logout" class="btn btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="header-right">
+        <span class="user-name">
+          <i class="fas fa-user-circle"></i>
+          <%= typeof user !== 'undefined' && user ? user.name : 'Admin' %>
+        </span>
+        <a href="/" target="_blank" class="btn btn-view-site">
+          <i class="fas fa-external-link-alt"></i>
+          Lihat Website
+        </a>
+      </div>
+    </header>
+    
+    <!-- Content -->
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-envelope"></i> Pesan Masuk</h1>
+        <p>Pesan dari pengunjung website</p>
+      </div>
+      
+      <!-- Messages Table -->
+      <div class="content-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Pesan</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof messages !== 'undefined' && messages.length > 0) { %>
+                <% messages.forEach(function(m) { %>
+                  <tr data-id="<%= m.id %>" class="<%= m.is_read ? '' : 'unread' %>">
+                    <td>
+                      <% if (!m.is_read) { %>
+                        <span class="badge badge-primary">Baru</span>
+                      <% } else { %>
+                        <span class="badge badge-secondary">Dibaca</span>
+                      <% } %>
+                    </td>
+                    <td><%= m.name %></td>
+                    <td><a href="mailto:<%= m.email %>"><%= m.email %></a></td>
+                    <td><%= m.message.substring(0, 50) %>...</td>
+                    <td><%= new Date(m.created_at).toLocaleString('id-ID') %></td>
+                    <td class="actions">
+                      <button class="btn btn-sm btn-info" onclick="viewMessage(<%= m.id %>, '<%= m.name %>', '<%= m.email %>', '<%= m.phone %>', `<%= m.message %>`, '<%= m.created_at %>')">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <% if (!m.is_read) { %>
+                        <button class="btn btn-sm btn-success" onclick="markAsRead(<%= m.id %>)">
+                          <i class="fas fa-check"></i>
+                        </button>
+                      <% } %>
+                      <button class="btn btn-sm btn-danger" onclick="deleteMessage(<%= m.id %>)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                <% }); %>
+              <% } else { %>
+                <tr>
+                  <td colspan="6" class="text-center">Belum ada pesan masuk</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <!-- View Message Modal -->
+  <div class="modal" id="messageModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Detail Pesan</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="message-detail">
+          <p><strong>Dari:</strong> <span id="msgName"></span></p>
+          <p><strong>Email:</strong> <span id="msgEmail"></span></p>
+          <p><strong>Telepon:</strong> <span id="msgPhone"></span></p>
+          <p><strong>Tanggal:</strong> <span id="msgDate"></span></p>
+          <hr>
+          <p><strong>Pesan:</strong></p>
+          <p id="msgContent" class="message-content"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Sidebar toggle
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    // Modal functions
+    function viewMessage(id, name, email, phone, message, date) {
+      document.getElementById('msgName').textContent = name;
+      document.getElementById('msgEmail').textContent = email;
+      document.getElementById('msgPhone').textContent = phone || '-';
+      document.getElementById('msgDate').textContent = new Date(date).toLocaleString('id-ID');
+      document.getElementById('msgContent').textContent = message;
+      document.getElementById('messageModal').classList.add('active');
+      
+      // Mark as read automatically
+      markAsRead(id, false);
+    }
+    
+    function closeModal() {
+      document.getElementById('messageModal').classList.remove('active');
+    }
+    
+    async function markAsRead(id, reload = true) {
+      try {
+        const response = await fetch(`/api/contact-messages/${id}/read`, {
+          method: 'PUT'
+        });
+        
+        if (response.ok && reload) {
+          location.reload();
+        }
+      } catch (err) {
+        console.error('Error marking as read:', err);
+      }
+    }
+    
+    async function deleteMessage(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus pesan ini?')) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/contact-messages/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (response.ok) {
+          alert('Pesan berhasil dihapus!');
+          location.reload();
+        } else {
+          alert('Gagal menghapus pesan');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    }
+    
+    // Close modal on outside click
+    window.onclick = function(event) {
+      const modal = document.getElementById('messageModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

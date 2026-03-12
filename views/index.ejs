@@ -1,0 +1,331 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- Hero Section with Slider -->
+<section class="hero">
+  <div class="hero-slider" id="heroSlider">
+    <% if (typeof heroSlides !== 'undefined' && heroSlides.length > 0) { %>
+      <% heroSlides.forEach(function(slide, index) { %>
+        <div class="slide <%= index === 0 ? 'active' : '' %>" style="background-image: url('<%= slide.image_url || '/images/mosque-hero-' + (index + 1) + '.jpg' %>');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h1><%= slide.title %></h1>
+            <p><%= slide.subtitle %></p>
+            <% if (slide.button_text && slide.button_link) { %>
+              <a href="<%= slide.button_link %>" class="btn btn-primary"><%= slide.button_text %></a>
+            <% } %>
+          </div>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <div class="slide active" style="background-image: url('/images/mosque-hero-1.jpg');">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <h1>Selamat Datang di Masjid Annur</h1>
+          <p>Menjadi rumah Allah yang penuh berkah dan rahmat untuk umat</p>
+          <a href="/jadwal-sholat" class="btn btn-primary">Lihat Jadwal Sholat</a>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('/images/mosque-hero-2.jpg');">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <h1>Kajian Rutin Setiap Hari</h1>
+          <p>Tingkatkan ilmu agama Anda bersama para ustadz terpercaya</p>
+          <a href="/kajian" class="btn btn-primary">Jadwal Kajian</a>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('/images/mosque-hero-3.jpg');">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <h1>Bergabunglah dengan Kegiatan Kami</h1>
+          <p>Membangun ukhuwah Islamiyah dan beramal shaleh bersama</p>
+          <a href="/tentang" class="btn btn-primary">Tentang Kami</a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+  
+  <!-- Slider Controls -->
+  <button class="slider-btn prev" id="sliderPrev" aria-label="Previous slide">
+    <i class="fas fa-chevron-left"></i>
+  </button>
+  <button class="slider-btn next" id="sliderNext" aria-label="Next slide">
+    <i class="fas fa-chevron-right"></i>
+  </button>
+  
+  <!-- Slider Indicators -->
+  <div class="slider-indicators" id="sliderIndicators">
+    <% if (typeof heroSlides !== 'undefined' && heroSlides.length > 0) { %>
+      <% heroSlides.forEach(function(slide, index) { %>
+        <span class="<%= index === 0 ? 'active' : '' %>" data-slide="<%= index %>"></span>
+      <% }); %>
+    <% } else { %>
+      <span class="active" data-slide="0"></span>
+      <span data-slide="1"></span>
+      <span data-slide="2"></span>
+    <% } %>
+  </div>
+</section>
+
+<!-- Prayer Times Section -->
+<section class="prayer-section">
+  <div class="container">
+    <div class="prayer-cards">
+      <% if (typeof prayerTimes !== 'undefined' && prayerTimes.length > 0) { %>
+        <% prayerTimes.forEach(function(prayer) { %>
+          <div class="prayer-card">
+            <div class="prayer-icon">
+              <i class="fas fa-<%= prayer.prayer_name === 'Subuh' ? 'sun' : prayer.prayer_name === 'Dzuhur' ? 'sun' : prayer.prayer_name === 'Ashar' ? 'cloud-sun' : prayer.prayer_name === 'Maghrib' ? 'moon' : 'star' %>"></i>
+            </div>
+            <h3><%= prayer.prayer_name %></h3>
+            <div class="prayer-time"><%= prayer.time %></div>
+            <div class="iqamah-time">Iqamah: <%= prayer.iqamah_time %></div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="prayer-card">
+          <h3>Subuh</h3>
+          <div class="prayer-time">04:30</div>
+          <div class="iqamah-time">Iqamah: 04:45</div>
+        </div>
+        <div class="prayer-card">
+          <h3>Dzuhur</h3>
+          <div class="prayer-time">12:00</div>
+          <div class="iqamah-time">Iqamah: 12:15</div>
+        </div>
+        <div class="prayer-card">
+          <h3>Ashar</h3>
+          <div class="prayer-time">15:15</div>
+          <div class="iqamah-time">Iqamah: 15:30</div>
+        </div>
+        <div class="prayer-card">
+          <h3>Maghrib</h3>
+          <div class="prayer-time">18:00</div>
+          <div class="iqamah-time">Iqamah: 18:05</div>
+        </div>
+        <div class="prayer-card">
+          <h3>Isya</h3>
+          <div class="prayer-time">19:15</div>
+          <div class="iqamah-time">Iqamah: 19:30</div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<!-- Announcements Section -->
+<section class="announcements-section">
+  <div class="container">
+    <div class="section-header">
+      <h2><i class="fas fa-bullhorn"></i> Pengumuman Terbaru</h2>
+      <a href="/tentang" class="btn btn-outline">Lihat Semua</a>
+    </div>
+    
+    <% if (typeof announcements !== 'undefined' && announcements.length > 0) { %>
+      <div class="announcements-grid">
+        <% announcements.slice(0, 3).forEach(function(announcement, index) { %>
+          <div class="announcement-card" onclick="openAnnouncementModal(<%= index %>)" style="cursor: pointer;">
+            <div class="announcement-date">
+              <span class="day"><%= new Date(announcement.created_at).getDate() %></span>
+              <span class="month"><%= new Date(announcement.created_at).toLocaleString('id-ID', { month: 'short' }) %></span>
+            </div>
+            <div class="announcement-content">
+              <h3><%= announcement.title %></h3>
+              <p><%= announcement.content.substring(0, 100) %>...</p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state" style="text-align: center; padding: 40px; color: #666;">
+        <i class="fas fa-bullhorn" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+        <p>Belum ada pengumuman saat ini</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Announcement Modal -->
+<div id="announcementModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+  <div class="modal-content" style="background-color: #fff; margin: 10% auto; padding: 30px; border-radius: 8px; max-width: 600px; position: relative;">
+    <span class="close" onclick="closeAnnouncementModal()" style="position: absolute; right: 15px; top: 10px; font-size: 28px; cursor: pointer;">&times;</span>
+    <h2 id="modalAnnouncementTitle"></h2>
+    <p id="modalAnnouncementDate" style="color: #666; margin-bottom: 20px;"></p>
+    <div id="modalAnnouncementContent" style="line-height: 1.8;"></div>
+  </div>
+</div>
+
+<!-- Kajian Section -->
+<section class="kajian-section">
+  <div class="container">
+    <div class="section-header">
+      <h2><i class="fas fa-book-open"></i> Kajian Mendatang</h2>
+      <a href="/kajian" class="btn btn-outline">Jadwal Lengkap</a>
+    </div>
+    
+    <% if (typeof kajian !== 'undefined' && kajian.length > 0) { %>
+      <div class="kajian-grid">
+        <% kajian.slice(0, 4).forEach(function(k, index) { %>
+          <div class="kajian-card" onclick="openKajianModal(<%= index %>)" style="cursor: pointer;">
+            <div class="kajian-image">
+              <i class="fas fa-book-quran"></i>
+            </div>
+            <div class="kajian-content">
+              <span class="kajian-badge <%= k.is_routine ? 'routine' : 'special' %>">
+                <%= k.is_routine ? 'Rutin' : 'Khusus' %>
+              </span>
+              <h3><%= k.title %></h3>
+              <p class="kajian-speaker"><i class="fas fa-user"></i> <%= k.speaker %></p>
+              <p class="kajian-datetime">
+                <i class="fas fa-calendar"></i> <%= new Date(k.date).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %>
+                <br>
+                <i class="fas fa-clock"></i> <%= k.time %>
+              </p>
+              <p class="kajian-location"><i class="fas fa-map-marker-alt"></i> <%= k.location %></p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state" style="text-align: center; padding: 40px; color: #666;">
+        <i class="fas fa-book-open" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+        <p>Belum ada kajian saat ini</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Kajian Modal -->
+<div id="kajianModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+  <div class="modal-content" style="background-color: #fff; margin: 10% auto; padding: 30px; border-radius: 8px; max-width: 600px; position: relative;">
+    <span class="close" onclick="closeKajianModal()" style="position: absolute; right: 15px; top: 10px; font-size: 28px; cursor: pointer;">&times;</span>
+    <span id="modalKajianBadge" class="kajian-badge" style="display: inline-block; padding: 5px 15px; border-radius: 20px; font-size: 12px; margin-bottom: 15px;"></span>
+    <h2 id="modalKajianTitle"></h2>
+    <p id="modalKajianSpeaker" style="color: #666; margin-bottom: 10px;"></p>
+    <p id="modalKajianDateTime" style="color: #666; margin-bottom: 10px;"></p>
+    <p id="modalKajianLocation" style="color: #666; margin-bottom: 20px;"></p>
+    <div id="modalKajianDescription" style="line-height: 1.8;"></div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Layanan Kami</h2>
+      <p>Berbagai layanan yang kami sediakan untuk jamaah</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-praying-hands"></i>
+        </div>
+        <h3>Ibadah Nyaman</h3>
+        <p>Ruang sholat yang bersih, nyaman, dan khusyuk untuk beribadah</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3>Pendidikan Islam</h3>
+        <p>Program kajian rutin dan pendidikan untuk semua kalangan</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-hands-helping"></i>
+        </div>
+        <h3>Sosial & Dakwah</h3>
+        <p>Kegiatan sosial dan dakwah untuk masyarakat sekitar</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <h3>Infaq & Shodaqoh</h3>
+        <p>Saluran infaq dan shodaqoh untuk pembangunan masjid</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Ingin Berinfaq atau Berkonsultasi?</h2>
+      <p>Hubungi kami untuk informasi lebih lanjut tentang program dan kegiatan masjid</p>
+      <div class="cta-buttons">
+        <a href="/kontak" class="btn btn-primary">Hubungi Kami</a>
+        <a href="/tentang" class="btn btn-secondary">Pelajari Lebih Lanjut</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Announcements data for modal
+  const announcementsData = <%- JSON.stringify(typeof announcements !== 'undefined' ? announcements.slice(0, 3) : []) %>;
+  
+  // Kajian data for modal
+  const kajianData = <%- JSON.stringify(typeof kajian !== 'undefined' ? kajian.slice(0, 4) : []) %>;
+  
+  function openAnnouncementModal(index) {
+    const announcement = announcementsData[index];
+    if (announcement) {
+      document.getElementById('modalAnnouncementTitle').textContent = announcement.title;
+      document.getElementById('modalAnnouncementDate').textContent = new Date(announcement.created_at).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('modalAnnouncementContent').textContent = announcement.content;
+      document.getElementById('announcementModal').style.display = 'block';
+    }
+  }
+  
+  function closeAnnouncementModal() {
+    document.getElementById('announcementModal').style.display = 'none';
+  }
+  
+  function openKajianModal(index) {
+    const kajian = kajianData[index];
+    if (kajian) {
+      document.getElementById('modalKajianTitle').textContent = kajian.title;
+      document.getElementById('modalKajianSpeaker').innerHTML = '<i class="fas fa-user"></i> ' + kajian.speaker;
+      document.getElementById('modalKajianDateTime').innerHTML = '<i class="fas fa-calendar"></i> ' + new Date(kajian.date).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + ' | <i class="fas fa-clock"></i> ' + kajian.time;
+      document.getElementById('modalKajianLocation').innerHTML = '<i class="fas fa-map-marker-alt"></i> ' + kajian.location;
+      document.getElementById('modalKajianDescription').textContent = kajian.description || 'Tidak ada deskripsi';
+      
+      const badge = document.getElementById('modalKajianBadge');
+      if (kajian.is_routine) {
+        badge.textContent = 'Rutin';
+        badge.style.backgroundColor = '#e8f5e9';
+        badge.style.color = '#2e7d32';
+      } else {
+        badge.textContent = 'Khusus';
+        badge.style.backgroundColor = '#fff3e0';
+        badge.style.color = '#ef6c00';
+      }
+      
+      document.getElementById('kajianModal').style.display = 'block';
+    }
+  }
+  
+  function closeKajianModal() {
+    document.getElementById('kajianModal').style.display = 'none';
+  }
+  
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    const announcementModal = document.getElementById('announcementModal');
+    const kajianModal = document.getElementById('kajianModal');
+    if (event.target === announcementModal) {
+      announcementModal.style.display = 'none';
+    }
+    if (event.target === kajianModal) {
+      kajianModal.style.display = 'none';
+    }
+  }
+</script>
+
+<%- include('partials/footer') %>

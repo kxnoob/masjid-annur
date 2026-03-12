@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-mosque"></i>
+      </div>
+      <h2>Masjid Annur</h2>
+      <p>Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="active">
+          <a href="/admin">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/imam-schedules">
+            <i class="fas fa-user-tie"></i>
+            <span>Jadwal Imam</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/kajian">
+            <i class="fas fa-book-open"></i>
+            <span>Kajian</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/announcements">
+            <i class="fas fa-bullhorn"></i>
+            <span>Pengumuman</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/messages">
+            <i class="fas fa-envelope"></i>
+            <span>Pesan</span>
+            <% if (typeof messageCount !== 'undefined' && messageCount > 0) { %>
+              <span class="badge"><%= messageCount %></span>
+            <% } %>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/settings">
+            <i class="fas fa-cog"></i>
+            <span>Pengaturan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="/admin/logout" class="btn btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="header-right">
+        <span class="user-name">
+          <i class="fas fa-user-circle"></i>
+          <%= typeof user !== 'undefined' && user ? user.name : 'Admin' %>
+        </span>
+        <a href="/" target="_blank" class="btn btn-view-site">
+          <i class="fas fa-external-link-alt"></i>
+          Lihat Website
+        </a>
+      </div>
+    </header>
+    
+    <!-- Content -->
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+        <p>Selamat datang di panel administrasi Masjid Annur</p>
+      </div>
+      
+      <!-- Stats Cards -->
+      <div class="stats-row">
+        <div class="stat-card blue">
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3>5</h3>
+            <p>Jadwal Sholat</p>
+          </div>
+        </div>
+        
+        <div class="stat-card green">
+          <div class="stat-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="stat-info">
+            <h3><%= typeof imamCount !== 'undefined' ? imamCount : 0 %></h3>
+            <p>Jadwal Imam</p>
+          </div>
+        </div>
+        
+        <div class="stat-card orange">
+          <div class="stat-icon">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="stat-info">
+            <h3><%= typeof kajianCount !== 'undefined' ? kajianCount : 0 %></h3>
+            <p>Kajian</p>
+          </div>
+        </div>
+        
+        <div class="stat-card purple">
+          <div class="stat-icon">
+            <i class="fas fa-bullhorn"></i>
+          </div>
+          <div class="stat-info">
+            <h3><%= typeof announcementCount !== 'undefined' ? announcementCount : 0 %></h3>
+            <p>Pengumuman Aktif</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h2>Aksi Cepat</h2>
+        <div class="action-buttons">
+          <a href="/admin/announcements/form" class="action-card">
+            <i class="fas fa-plus-circle"></i>
+            <span>Tambah Pengumuman</span>
+          </a>
+          <a href="/admin/kajian/form" class="action-card">
+            <i class="fas fa-plus-circle"></i>
+            <span>Tambah Kajian</span>
+          </a>
+          <a href="/admin/imam-schedules" class="action-card">
+            <i class="fas fa-edit"></i>
+            <span>Kelola Jadwal Imam</span>
+          </a>
+          <a href="/admin/messages" class="action-card">
+            <i class="fas fa-envelope"></i>
+            <span>Lihat Pesan</span>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Prayer Times Table -->
+      <div class="content-card">
+        <div class="card-header">
+          <h2><i class="fas fa-clock"></i> Jadwal Sholat</h2>
+          <button class="btn btn-sm btn-primary" onclick="editPrayerTimes()">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sholat</th>
+                <th>Waktu Adzan</th>
+                <th>Waktu Iqamah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof prayerTimes !== 'undefined' && prayerTimes.length > 0) { %>
+                <% prayerTimes.forEach(function(prayer) { %>
+                  <tr>
+                    <td><%= prayer.prayer_name %></td>
+                    <td><%= prayer.time %></td>
+                    <td><%= prayer.iqamah_time %></td>
+                  </tr>
+                <% }); %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Edit Prayer Times Modal -->
+  <div class="modal" id="prayerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Jadwal Sholat</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="prayerForm">
+          <% if (typeof prayerTimes !== 'undefined' && prayerTimes.length > 0) { %>
+            <% prayerTimes.forEach(function(prayer) { %>
+              <div class="form-row">
+                <label><%= prayer.prayer_name %></label>
+                <input type="hidden" name="id_<%= prayer.id %>" value="<%= prayer.id %>">
+                <input type="time" name="time_<%= prayer.id %>" value="<%= prayer.time %>" class="form-control">
+                <input type="time" name="iqamah_<%= prayer.id %>" value="<%= prayer.iqamah_time %>" class="form-control">
+              </div>
+            <% }); %>
+          <% } %>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="savePrayerTimes()">Simpan</button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Sidebar toggle
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    // Modal functions
+    function editPrayerTimes() {
+      document.getElementById('prayerModal').classList.add('active');
+    }
+    
+    function closeModal() {
+      document.getElementById('prayerModal').classList.remove('active');
+    }
+    
+    async function savePrayerTimes() {
+      const form = document.getElementById('prayerForm');
+      const formData = new FormData(form);
+      
+      // Collect data
+      const prayers = [];
+      <% if (typeof prayerTimes !== 'undefined' && prayerTimes.length > 0) { %>
+        <% prayerTimes.forEach(function(prayer) { %>
+          prayers.push({
+            id: <%= prayer.id %>,
+            time: formData.get('time_<%= prayer.id %>'),
+            iqamah_time: formData.get('iqamah_<%= prayer.id %>')
+          });
+        <% }); %>
+      <% } %>
+      
+      // Save each prayer time
+      try {
+        for (const prayer of prayers) {
+          await fetch(`/api/prayer-times/${prayer.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(prayer)
+          });
+        }
+        alert('Jadwal sholat berhasil disimpan!');
+        location.reload();
+      } catch (err) {
+        alert('Gagal menyimpan jadwal sholat');
+      }
+    }
+    
+    // Close modal on outside click
+    window.onclick = function(event) {
+      const modal = document.getElementById('prayerModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

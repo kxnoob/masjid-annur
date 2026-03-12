@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <%- include('partials/sidebar') %>
+  
+  <main class="main-content">
+    <%- include('partials/header') %>
+    
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-sliders-h"></i> <%= title %></h1>
+        <p><%= typeof slide !== 'undefined' && slide ? 'Edit' : 'Tambah' %> slide beranda</p>
+      </div>
+      
+      <div class="content-card">
+        <form id="slideForm" class="admin-form">
+          <input type="hidden" id="slideId" value="<%= typeof slide !== 'undefined' && slide ? slide.id : '' %>">
+          
+          <div class="form-group">
+            <label for="title">Judul <span class="required">*</span></label>
+            <input type="text" id="title" name="title" class="form-control" 
+              value="<%= typeof slide !== 'undefined' && slide ? slide.title : '' %>" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subtitle">Subtitle</label>
+            <input type="text" id="subtitle" name="subtitle" class="form-control" 
+              value="<%= typeof slide !== 'undefined' && slide ? slide.subtitle : '' %>">
+          </div>
+          
+          <div class="form-group">
+            <label for="image_url">URL Gambar Background</label>
+            <input type="url" id="image_url" name="image_url" class="form-control" 
+              value="<%= typeof slide !== 'undefined' && slide ? slide.image_url : '' %>">
+            <small class="form-text">Masukkan URL gambar background (opsional, jika kosong akan menggunakan gambar default)</small>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="button_text">Teks Tombol</label>
+              <input type="text" id="button_text" name="button_text" class="form-control" 
+                value="<%= typeof slide !== 'undefined' && slide ? slide.button_text : '' %>">
+            </div>
+            
+            <div class="form-group">
+              <label for="button_link">Link Tombol</label>
+              <input type="text" id="button_link" name="button_link" class="form-control" 
+                value="<%= typeof slide !== 'undefined' && slide ? slide.button_link : '' %>"
+                placeholder="contoh: /kajian, /tentang">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="display_order">Urutan Tampil</label>
+              <input type="number" id="display_order" name="display_order" class="form-control" 
+                value="<%= typeof slide !== 'undefined' && slide ? slide.display_order : '0' %>">
+            </div>
+            
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="is_active" name="is_active" 
+                  <%= (typeof slide === 'undefined' || !slide || slide.is_active) ? 'checked' : '' %>>
+                Aktif
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <a href="/admin/hero-slides" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Simpan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    document.getElementById('slideForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const id = document.getElementById('slideId').value;
+      const data = {
+        title: document.getElementById('title').value,
+        subtitle: document.getElementById('subtitle').value,
+        image_url: document.getElementById('image_url').value || null,
+        button_text: document.getElementById('button_text').value || null,
+        button_link: document.getElementById('button_link').value || null,
+        display_order: parseInt(document.getElementById('display_order').value) || 0,
+        is_active: document.getElementById('is_active').checked ? 1 : 0
+      };
+      
+      try {
+        const url = id ? `/api/hero-slides/${id}` : '/api/hero-slides';
+        const method = id ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          alert('Slide berhasil disimpan!');
+          window.location.href = '/admin/hero-slides';
+        } else {
+          const result = await response.json();
+          alert('Gagal menyimpan: ' + result.error);
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>

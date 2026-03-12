@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <%- include('partials/sidebar') %>
+  
+  <main class="main-content">
+    <%- include('partials/header') %>
+    
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-users"></i> <%= title %></h1>
+        <p>Kelola data pengurus masjid</p>
+      </div>
+      
+      <div class="actions-bar">
+        <a href="/admin/team-members/form" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Tambah Pengurus
+        </a>
+      </div>
+      
+      <div class="content-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nama</th>
+                <th>Jabatan</th>
+                <th>Deskripsi</th>
+                <th>Urutan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof members !== 'undefined' && members.length > 0) { %>
+                <% members.forEach(function(member) { %>
+                  <tr data-id="<%= member.id %>">
+                    <td>
+                      <% if (member.image_url) { %>
+                        <img src="<%= member.image_url %>" alt="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;">
+                      <% } else { %>
+                        <div style="width: 50px; height: 50px; background: #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                          <i class="fas fa-user"></i>
+                        </div>
+                      <% } %>
+                    </td>
+                    <td><%= member.name %></td>
+                    <td><%= member.role %></td>
+                    <td><%= member.description ? member.description.substring(0, 30) + '...' : '-' %></td>
+                    <td><%= member.display_order %></td>
+                    <td>
+                      <span class="badge <%= member.is_active ? 'badge-success' : 'badge-secondary' %>">
+                        <%= member.is_active ? 'Aktif' : 'Nonaktif' %>
+                      </span>
+                    </td>
+                    <td class="actions">
+                      <a href="/admin/team-members/form?id=<%= member.id %>" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                      </a>
+                      <button class="btn btn-sm btn-danger" onclick="deleteMember(<%= member.id %>)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                <% }); %>
+              <% } else { %>
+                <tr>
+                  <td colspan="7" class="text-center">Belum ada data pengurus</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    async function deleteMember(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus pengurus ini?')) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/team-members/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (response.ok) {
+          alert('Pengurus berhasil dihapus!');
+          location.reload();
+        } else {
+          alert('Gagal menghapus pengurus');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    }
+  </script>
+</body>
+</html>

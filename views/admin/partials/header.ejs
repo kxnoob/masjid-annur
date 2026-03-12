@@ -1,0 +1,17 @@
+<!-- Top Header -->
+<header class="top-header">
+  <button class="sidebar-toggle" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+  
+  <div class="header-right">
+    <span class="user-name">
+      <i class="fas fa-user-circle"></i>
+      <%= typeof user !== 'undefined' && user ? user.name : 'Admin' %>
+    </span>
+    <a href="/" target="_blank" class="btn btn-view-site">
+      <i class="fas fa-external-link-alt"></i>
+      Lihat Website
+    </a>
+  </div>
+</header>

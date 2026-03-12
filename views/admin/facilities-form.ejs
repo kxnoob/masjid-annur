@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <%- include('partials/sidebar') %>
+  
+  <main class="main-content">
+    <%- include('partials/header') %>
+    
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-building"></i> <%= title %></h1>
+        <p><%= typeof facility !== 'undefined' && facility ? 'Edit' : 'Tambah' %> data fasilitas</p>
+      </div>
+      
+      <div class="content-card">
+        <form id="facilityForm" class="admin-form">
+          <input type="hidden" id="facilityId" value="<%= typeof facility !== 'undefined' && facility ? facility.id : '' %>">
+          
+          <div class="form-group">
+            <label for="name">Nama Fasilitas <span class="required">*</span></label>
+            <input type="text" id="name" name="name" class="form-control" 
+              value="<%= typeof facility !== 'undefined' && facility ? facility.name : '' %>" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Deskripsi</label>
+            <textarea id="description" name="description" class="form-control" rows="3"><%= typeof facility !== 'undefined' && facility ? facility.description : '' %></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="icon">Ikon FontAwesome <span class="required">*</span></label>
+            <input type="text" id="icon" name="icon" class="form-control" 
+              value="<%= typeof facility !== 'undefined' && facility ? facility.icon : 'fa-mosque' %>" 
+              placeholder="contoh: fa-mosque, fa-praying-hands" required>
+            <small class="form-text">Gunakan prefix 'fa-' (contoh: fa-mosque, fa-praying-hands)</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="image_url">URL Gambar</label>
+            <input type="url" id="image_url" name="image_url" class="form-control" 
+              value="<%= typeof facility !== 'undefined' && facility ? facility.image_url : '' %>">
+            <small class="form-text">Masukkan URL gambar fasilitas (opsional)</small>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="display_order">Urutan Tampil</label>
+              <input type="number" id="display_order" name="display_order" class="form-control" 
+                value="<%= typeof facility !== 'undefined' && facility ? facility.display_order : '0' %>">
+            </div>
+            
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="is_active" name="is_active" 
+                  <%= (typeof facility === 'undefined' || !facility || facility.is_active) ? 'checked' : '' %>>
+                Aktif
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <a href="/admin/facilities" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Simpan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    document.getElementById('facilityForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const id = document.getElementById('facilityId').value;
+      const data = {
+        name: document.getElementById('name').value,
+        description: document.getElementById('description').value,
+        icon: document.getElementById('icon').value,
+        image_url: document.getElementById('image_url').value || null,
+        display_order: parseInt(document.getElementById('display_order').value) || 0,
+        is_active: document.getElementById('is_active').checked ? 1 : 0
+      };
+      
+      try {
+        const url = id ? `/api/facilities/${id}` : '/api/facilities';
+        const method = id ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          alert('Fasilitas berhasil disimpan!');
+          window.location.href = '/admin/facilities';
+        } else {
+          const result = await response.json();
+          alert('Gagal menyimpan: ' + result.error);
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>

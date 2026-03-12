@@ -1,0 +1,206 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-mosque"></i> Tentang Masjid</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/">Beranda</a></li>
+        <li class="active">Tentang Masjid</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <% if (typeof gallery !== 'undefined' && gallery.length > 0 && gallery[0].image_url) { %>
+          <img src="<%= gallery[0].image_url %>" alt="Masjid Annur" class="about-img">
+        <% } else { %>
+          <div class="image-placeholder">
+            <i class="fas fa-mosque"></i>
+            <span>Belum ada foto</span>
+          </div>
+        <% } %>
+      </div>
+      <div class="about-content">
+        <h2><%= typeof info !== 'undefined' && info.name ? info.name : 'Masjid Annur' %></h2>
+        
+        <% if (typeof aboutSections !== 'undefined' && aboutSections.length > 0) { %>
+          <% aboutSections.forEach(function(section) { %>
+            <% if (section.section_key === 'history') { %>
+              <p class="about-text"><%= section.content %></p>
+            <% } %>
+          <% }); %>
+        <% } else { %>
+          <p class="about-text">
+            <%= typeof info !== 'undefined' && info.history ? info.history : 'Masjid Annur didirikan pada tahun 1995 oleh sekelompok masyarakat Muslim yang peduli terhadap kebutuhan tempat ibadah di wilayah ini.' %>
+          </p>
+        <% } %>
+        
+        <div class="vision-mission">
+          <% if (typeof aboutSections !== 'undefined' && aboutSections.length > 0) { %>
+            <% aboutSections.forEach(function(section) { %>
+              <% if (section.section_key === 'vision') { %>
+                <div class="vm-card">
+                  <h3><i class="fas fa-eye"></i> <%= section.title %></h3>
+                  <p><%= section.content %></p>
+                </div>
+              <% } %>
+              <% if (section.section_key === 'mission') { %>
+                <div class="vm-card">
+                  <h3><i class="fas fa-bullseye"></i> <%= section.title %></h3>
+                  <p><%= section.content %></p>
+                </div>
+              <% } %>
+            <% }); %>
+          <% } else { %>
+            <div class="vm-card">
+              <h3><i class="fas fa-eye"></i> Visi</h3>
+              <p><%= typeof info !== 'undefined' && info.vision ? info.vision : 'Menjadi masjid yang rahmatan lil alamin...' %></p>
+            </div>
+            <div class="vm-card">
+              <h3><i class="fas fa-bullseye"></i> Misi</h3>
+              <p><%= typeof info !== 'undefined' && info.mission ? info.mission : '1. Menyediakan layanan ibadah...' %></p>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+        <div class="stat-number">29</div>
+        <div class="stat-label">Tahun Berdiri</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Jamaah Rutin</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Kajian per Tahun</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-hands-helping"></i></div>
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Kegiatan Sosial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Facilities Section -->
+<section class="facilities-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Fasilitas Masjid</h2>
+      <p>Fasilitas yang tersedia untuk kenyamanan jamaah</p>
+    </div>
+    
+    <% if (typeof facilities !== 'undefined' && facilities.length > 0) { %>
+      <div class="facilities-grid">
+        <% facilities.forEach(function(facility) { %>
+          <div class="facility-card">
+            <div class="facility-icon">
+              <i class="fas <%= facility.icon %>"></i>
+            </div>
+            <h3><%= facility.name %></h3>
+            <p><%= facility.description %></p>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fas fa-info-circle"></i>
+        <p>Belum ada data fasilitas</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Pengurus Masjid</h2>
+      <p>Tim pengurus yang mengelola operasional masjid</p>
+    </div>
+    
+    <% if (typeof teamMembers !== 'undefined' && teamMembers.length > 0) { %>
+      <div class="team-grid">
+        <% teamMembers.forEach(function(member) { %>
+          <div class="team-card">
+            <div class="team-avatar">
+              <% if (member.image_url) { %>
+                <img src="<%= member.image_url %>" alt="<%= member.name %>" class="team-img">
+              <% } else { %>
+                <i class="fas fa-user-circle"></i>
+              <% } %>
+            </div>
+            <h3><%= member.name %></h3>
+            <p class="team-role"><%= member.role %></p>
+            <% if (member.description) { %>
+              <p class="team-desc"><%= member.description %></p>
+            <% } %>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fas fa-info-circle"></i>
+        <p>Belum ada data pengurus</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Galeri Masjid</h2>
+      <p>Foto-foto kegiatan dan suasana masjid</p>
+    </div>
+    
+    <% if (typeof gallery !== 'undefined' && gallery.length > 0) { %>
+      <div class="gallery-grid">
+        <% gallery.forEach(function(img, index) { %>
+          <div class="gallery-item <%= index === 0 ? 'large' : '' %>">
+            <% if (img.image_url) { %>
+              <img src="<%= img.image_url %>" alt="<%= img.title || 'Galeri Masjid' %>" class="gallery-img">
+              <% if (img.title) { %>
+                <span class="gallery-caption"><%= img.title %></span>
+              <% } %>
+            <% } else { %>
+              <div class="gallery-placeholder">
+                <i class="fas fa-image"></i>
+                <span><%= img.title || 'Belum ada foto' %></span>
+              </div>
+            <% } %>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fas fa-images"></i>
+        <p>Belum ada foto di galeri</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

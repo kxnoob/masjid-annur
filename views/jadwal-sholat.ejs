@@ -1,0 +1,151 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-clock"></i> Jadwal Sholat</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/">Beranda</a></li>
+        <li class="active">Jadwal Sholat</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Prayer Times Section -->
+<section class="prayer-times-page">
+  <div class="container">
+    <div class="prayer-intro">
+      <h2>Jadwal Sholat Wajib</h2>
+      <p class="current-date">
+        <i class="fas fa-calendar-alt"></i>
+        <%= new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %>
+      </p>
+    </div>
+    
+    <div class="prayer-table-container">
+      <table class="prayer-table">
+        <thead>
+          <tr>
+            <th>Sholat</th>
+            <th>Waktu Adzan</th>
+            <th>Waktu Iqamah</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (typeof prayerTimes !== 'undefined' && prayerTimes.length > 0) { %>
+            <% prayerTimes.forEach(function(prayer) { %>
+              <tr data-prayer="<%= prayer.prayer_name %>">
+                <td>
+                  <div class="prayer-name">
+                    <i class="fas fa-<%= prayer.prayer_name === 'Subuh' ? 'sun' : prayer.prayer_name === 'Dzuhur' ? 'sun' : prayer.prayer_name === 'Ashar' ? 'cloud-sun' : prayer.prayer_name === 'Maghrib' ? 'moon' : 'star' %>"></i>
+                    <span><%= prayer.prayer_name %></span>
+                  </div>
+                </td>
+                <td class="time-cell"><%= prayer.time %></td>
+                <td class="time-cell"><%= prayer.iqamah_time %></td>
+                <td>
+                  <span class="prayer-status" data-time="<%= prayer.time %>">-</span>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="4" class="text-center">Jadwal sholat belum tersedia</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Next Prayer Countdown -->
+    <div class="countdown-section">
+      <h3><i class="fas fa-hourglass-half"></i> Menuju Sholat Berikutnya</h3>
+      <div class="countdown-timer" id="countdownTimer">
+        <div class="countdown-item">
+          <span class="countdown-value" id="hours">00</span>
+          <span class="countdown-label">Jam</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-value" id="minutes">00</span>
+          <span class="countdown-label">Menit</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-value" id="seconds">00</span>
+          <span class="countdown-label">Detik</span>
+        </div>
+      </div>
+      <p class="next-prayer" id="nextPrayerName">-</p>
+    </div>
+  </div>
+</section>
+
+<!-- Today's Imam Section -->
+<section class="today-imam-section">
+  <div class="container">
+    <h2><i class="fas fa-user-tie"></i> Jadwal Imam Hari Ini (<%= typeof today !== 'undefined' ? today : '-' %>)</h2>
+    
+    <div class="imam-grid">
+      <% if (typeof imamSchedules !== 'undefined' && imamSchedules.length > 0) { %>
+        <% imamSchedules.forEach(function(schedule) { %>
+          <div class="imam-card">
+            <div class="imam-prayer"><%= schedule.prayer_name %></div>
+            <div class="imam-name">
+              <i class="fas fa-user"></i>
+              <%= schedule.imam_name %>
+            </div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="empty-state">
+          <i class="fas fa-info-circle"></i>
+          <p>Jadwal imam belum tersedia untuk hari ini</p>
+        </div>
+      <% } %>
+    </div>
+    
+    <div class="text-center mt-4">
+      <a href="/jadwal-imam" class="btn btn-outline">Lihat Jadwal Lengkap</a>
+    </div>
+  </div>
+</section>
+
+<!-- Info Section -->
+<section class="info-section">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-card">
+        <i class="fas fa-info-circle"></i>
+        <h3>Catatan Penting</h3>
+        <ul>
+          <li>Jadwal dapat berubah sesuai dengan perhitungan hisab</li>
+          <li>Dimohon untuk datang tepat waktu</li>
+          <li>Membawa sajadah pribadi disarankan</li>
+          <li>Menjaga kebersihan dan ketertiban</li>
+        </ul>
+      </div>
+      
+      <div class="info-card">
+        <i class="fas fa-mosque"></i>
+        <h3>Fasilitas</h3>
+        <ul>
+          <li>Tempat wudhu bersih dan nyaman</li>
+          <li>AC di ruang utama</li>
+          <li>Toilet yang terawat</li>
+          <li>Tempat parkir luas</li>
+          <li>Perpustakaan islami</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Prayer times data for countdown
+  const prayerTimesData = <%- JSON.stringify(typeof prayerTimes !== 'undefined' ? prayerTimes : []) %>;
+</script>
+
+<%- include('partials/footer') %>

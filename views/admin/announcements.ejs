@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-mosque"></i>
+      </div>
+      <h2>Masjid Annur</h2>
+      <p>Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="/admin">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/imam-schedules">
+            <i class="fas fa-user-tie"></i>
+            <span>Jadwal Imam</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/kajian">
+            <i class="fas fa-book-open"></i>
+            <span>Kajian</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="/admin/announcements">
+            <i class="fas fa-bullhorn"></i>
+            <span>Pengumuman</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/messages">
+            <i class="fas fa-envelope"></i>
+            <span>Pesan</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/settings">
+            <i class="fas fa-cog"></i>
+            <span>Pengaturan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="/admin/logout" class="btn btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="header-right">
+        <span class="user-name">
+          <i class="fas fa-user-circle"></i>
+          <%= typeof user !== 'undefined' && user ? user.name : 'Admin' %>
+        </span>
+        <a href="/" target="_blank" class="btn btn-view-site">
+          <i class="fas fa-external-link-alt"></i>
+          Lihat Website
+        </a>
+      </div>
+    </header>
+    
+    <!-- Content -->
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-bullhorn"></i> Pengumuman</h1>
+        <p>Kelola pengumuman dan informasi masjid</p>
+      </div>
+      
+      <!-- Actions -->
+      <div class="actions-bar">
+        <a href="/admin/announcements/form" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Tambah Pengumuman
+        </a>
+      </div>
+      
+      <!-- Announcements Table -->
+      <div class="content-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Judul</th>
+                <th>Isi</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof announcements !== 'undefined' && announcements.length > 0) { %>
+                <% announcements.forEach(function(a) { %>
+                  <tr data-id="<%= a.id %>">
+                    <td><%= a.title %></td>
+                    <td><%= a.content.substring(0, 50) %>...</td>
+                    <td><%= new Date(a.created_at).toLocaleDateString('id-ID') %></td>
+                    <td>
+                      <span class="badge <%= a.is_active ? 'badge-success' : 'badge-secondary' %>">
+                        <%= a.is_active ? 'Aktif' : 'Nonaktif' %>
+                      </span>
+                    </td>
+                    <td class="actions">
+                      <a href="/admin/announcements/form?id=<%= a.id %>" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                      </a>
+                      <button class="btn btn-sm btn-danger" onclick="deleteAnnouncement(<%= a.id %>)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                <% }); %>
+              <% } else { %>
+                <tr>
+                  <td colspan="5" class="text-center">Belum ada pengumuman</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    // Sidebar toggle
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    async function deleteAnnouncement(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus pengumuman ini?')) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/announcements/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (response.ok) {
+          alert('Pengumuman berhasil dihapus!');
+          location.reload();
+        } else {
+          alert('Gagal menghapus pengumuman');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    }
+  </script>
+</body>
+</html>

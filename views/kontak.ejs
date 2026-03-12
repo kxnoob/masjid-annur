@@ -1,0 +1,269 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-envelope"></i> Kontak Kami</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/">Beranda</a></li>
+        <li class="active">Kontak</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>Informasi Kontak</h2>
+        <p>Silakan hubungi kami untuk informasi lebih lanjut atau pertanyaan</p>
+        
+        <div class="info-cards">
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="info-content">
+              <h3>Alamat</h3>
+              <p><%= typeof info !== 'undefined' && info.address ? info.address : 'Jl. Masjid No. 123, Kota Indah' %></p>
+            </div>
+          </div>
+          
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="info-content">
+              <h3>Telepon</h3>
+              <p><%= typeof info !== 'undefined' && info.phone ? info.phone : '0812-3456-7890' %></p>
+            </div>
+          </div>
+          
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="info-content">
+              <h3>Email</h3>
+              <p><%= typeof info !== 'undefined' && info.email ? info.email : 'info@masjidannur.id' %></p>
+            </div>
+          </div>
+          
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="info-content">
+              <h3>Jam Operasional</h3>
+              <p>Setiap hari: 04:00 - 21:00 WIB</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Social Media -->
+        <div class="social-section">
+          <h3>Ikuti Kami</h3>
+          <div class="social-links-large">
+            <a href="#" class="social-link facebook" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link instagram" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link youtube" aria-label="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a href="#" class="social-link whatsapp" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Form -->
+      <div class="contact-form-wrapper">
+        <h2>Kirim Pesan</h2>
+        
+        <% if (typeof success !== 'undefined' && success) { %>
+          <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            Pesan Anda telah terkirim. Terima kasih!
+          </div>
+        <% } %>
+        
+        <form action="/api/contact" method="POST" class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Nama Lengkap <span class="required">*</span></label>
+            <input type="text" id="name" name="name" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Nomor Telepon</label>
+            <input type="tel" id="phone" name="phone" class="form-control">
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Pesan <span class="required">*</span></label>
+            <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fas fa-paper-plane"></i> Kirim Pesan
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Lokasi Masjid</h2>
+      <p>Kunjungi kami di lokasi berikut</p>
+    </div>
+    
+    <div class="map-container">
+      <!-- Google Maps Embed -->
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.8195613507864!3d-6.194741395493371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5390917b759%3A0x6b45e67356080477!2sMonas!5e0!3m2!1sen!2sid!4v1625641234567!5m2!1sen!2sid" 
+        width="100%" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    
+    <div class="map-actions">
+      <a 
+        href="https://www.google.com/maps/search/?api=1&query=<%= typeof info !== 'undefined' && info.latitude ? info.latitude : '-6.2088' %>,<%= typeof info !== 'undefined' && info.longitude ? info.longitude : '106.8456' %>" 
+        target="_blank" 
+        class="btn btn-primary"
+      >
+        <i class="fas fa-directions"></i> Buka di Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Pertanyaan Umum</h2>
+      <p>Jawaban untuk pertanyaan yang sering diajukan</p>
+    </div>
+    
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Bagaimana cara mendaftar sebagai jamaah rutin?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Anda dapat datang langsung ke sekretariat masjid atau menghubungi nomor telepon yang tersedia. Pendaftaran gratis dan tidak ada kewajiban khusus.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Apakah masjid menerima infaq dan shodaqoh?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Ya, kami menerima infaq dan shodaqoh untuk operasional dan pembangunan masjid. Anda dapat menyalurkan melalui bendahara masjid atau transfer ke rekening yang tersedia.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Bagaimana cara mengadakan acara di masjid?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Untuk mengadakan acara, silakan hubungi sekretariat masjid minimal 1 minggu sebelum acara. Kami akan membantu menyiapkan fasilitas yang dibutuhkan.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Apakah tersedia program untuk anak-anak?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Ya, kami memiliki program TPQ (Taman Pendidikan Quran) setiap hari Minggu pagi dan program lainnya untuk anak-anak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // FAQ Accordion
+  document.addEventListener('DOMContentLoaded', function() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      
+      question.addEventListener('click', function() {
+        const isActive = item.classList.contains('active');
+        
+        // Close all items
+        faqItems.forEach(i => i.classList.remove('active'));
+        
+        // Open clicked item if it wasn't active
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+    
+    // Contact form AJAX submission
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(contactForm);
+        const data = Object.fromEntries(formData);
+        
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+          
+          const result = await response.json();
+          
+          if (response.ok) {
+            alert('Pesan berhasil dikirim! Terima kasih.');
+            contactForm.reset();
+          } else {
+            alert('Gagal mengirim pesan: ' + result.error);
+          }
+        } catch (err) {
+          alert('Terjadi kesalahan. Silakan coba lagi.');
+        }
+      });
+    }
+  });
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,143 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-book-open"></i> Kajian & Kegiatan</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/">Beranda</a></li>
+        <li class="active">Kajian & Kegiatan</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Routine Kajian Section -->
+<section class="routine-kajian-section">
+  <div class="container">
+    <div class="section-header">
+      <h2><i class="fas fa-calendar-week"></i> Kajian Rutin</h2>
+      <p>Kajian yang diadakan secara rutin setiap minggu</p>
+    </div>
+    
+    <% if (typeof routineKajian !== 'undefined' && routineKajian.length > 0) { %>
+      <div class="kajian-list">
+        <% routineKajian.forEach(function(k) { %>
+          <div class="kajian-detail-card">
+            <div class="kajian-day-badge">
+              <span class="day"><%= k.routine_day %></span>
+            </div>
+            <div class="kajian-info">
+              <h3><%= k.title %></h3>
+              <p class="kajian-desc"><%= k.description %></p>
+              <div class="kajian-meta">
+                <span><i class="fas fa-user"></i> <%= k.speaker %></span>
+                <span><i class="fas fa-clock"></i> <%= k.time %></span>
+                <span><i class="fas fa-map-marker-alt"></i> <%= k.location %></span>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fas fa-info-circle"></i>
+        <p>Belum ada kajian rutin yang terdaftar</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Special Events Section -->
+<section class="special-events-section">
+  <div class="container">
+    <div class="section-header">
+      <h2><i class="fas fa-star"></i> Kegiatan Khusus</h2>
+      <p>Acara dan kegiatan khusus yang akan datang</p>
+    </div>
+    
+    <% if (typeof specialKajian !== 'undefined' && specialKajian.length > 0) { %>
+      <div class="events-grid">
+        <% specialKajian.forEach(function(k) { %>
+          <div class="event-card">
+            <div class="event-date">
+              <span class="day"><%= new Date(k.date).getDate() %></span>
+              <span class="month"><%= new Date(k.date).toLocaleString('id-ID', { month: 'short' }) %></span>
+              <span class="year"><%= new Date(k.date).getFullYear() %></span>
+            </div>
+            <div class="event-content">
+              <span class="event-badge">Khusus</span>
+              <h3><%= k.title %></h3>
+              <p class="event-desc"><%= k.description %></p>
+              <div class="event-meta">
+                <p><i class="fas fa-user"></i> <%= k.speaker %></p>
+                <p><i class="fas fa-clock"></i> <%= k.time %></p>
+                <p><i class="fas fa-map-marker-alt"></i> <%= k.location %></p>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fas fa-info-circle"></i>
+        <p>Belum ada kegiatan khusus yang terdaftar</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Past Events Section -->
+<section class="past-events-section">
+  <div class="container">
+    <div class="section-header">
+      <h2><i class="fas fa-history"></i> Dokumentasi Kegiatan</h2>
+      <p>Dokumentasi dari kegiatan-kegiatan yang telah berlangsung</p>
+    </div>
+    
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-image"></i>
+          <span>Pengajian Akbar 2023</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-image"></i>
+          <span>Buka Bersama Ramadhan</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-image"></i>
+          <span>Santunan Anak Yatim</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-image"></i>
+          <span>Tabligh Akbar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Join CTA Section -->
+<section class="join-cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-icon">
+        <i class="fas fa-hand-holding-heart"></i>
+      </div>
+      <h2>Ingin Mengadakan Kajian?</h2>
+      <p>Hubungi kami untuk informasi lebih lanjut tentang penyewaan tempat atau kerjasama kajian</p>
+      <a href="/kontak" class="btn btn-primary">Hubungi Kami</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

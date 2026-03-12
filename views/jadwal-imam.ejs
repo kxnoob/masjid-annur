@@ -1,0 +1,156 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-user-tie"></i> Jadwal Imam</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/">Beranda</a></li>
+        <li class="active">Jadwal Imam</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Imam Schedule Section -->
+<section class="imam-schedule-page">
+  <div class="container">
+    <div class="section-intro">
+      <h2>Jadwal Imam Sholat Wajib</h2>
+      <p>Berikut adalah jadwal imam untuk sholat wajib lima waktu selama seminggu</p>
+    </div>
+    
+    <!-- Day Tabs -->
+    <div class="day-tabs">
+      <% if (typeof days !== 'undefined') { %>
+        <% days.forEach(function(day, index) { %>
+          <button class="day-tab <%= index === 0 ? 'active' : '' %>" data-day="<%= day %>">
+            <%= day %>
+          </button>
+        <% }); %>
+      <% } %>
+    </div>
+    
+    <!-- Schedule Tables -->
+    <% if (typeof days !== 'undefined' && typeof schedules !== 'undefined') { %>
+      <% days.forEach(function(day, index) { %>
+        <div class="schedule-table-wrapper <%= index === 0 ? 'active' : '' %>" data-day="<%= day %>">
+          <h3 class="day-title"><%= day %></h3>
+          <div class="schedule-table-container">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th>Waktu Sholat</th>
+                  <th>Nama Imam</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% 
+                const daySchedules = schedules.filter(s => s.day_of_week === day);
+                const prayerOrder = ['Subuh', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya'];
+                prayerOrder.forEach(function(prayer) {
+                  const schedule = daySchedules.find(s => s.prayer_name === prayer);
+                %>
+                  <tr>
+                    <td>
+                      <div class="prayer-name-cell">
+                        <i class="fas fa-<%= prayer === 'Subuh' ? 'sun' : prayer === 'Dzuhur' ? 'sun' : prayer === 'Ashar' ? 'cloud-sun' : prayer === 'Maghrib' ? 'moon' : 'star' %>"></i>
+                        <span><%= prayer %></span>
+                      </div>
+                    </td>
+                    <td>
+                      <% if (schedule) { %>
+                        <div class="imam-cell">
+                          <i class="fas fa-user"></i>
+                          <span><%= schedule.imam_name %></span>
+                        </div>
+                      <% } else { %>
+                        <span class="text-muted">-</span>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fas fa-info-circle"></i>
+        <p>Jadwal imam belum tersedia</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Imam List Section -->
+<section class="imam-list-section">
+  <div class="container">
+    <h2><i class="fas fa-users"></i> Daftar Imam</h2>
+    
+    <div class="imam-cards">
+      <div class="imam-profile-card">
+        <div class="imam-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <h3>Ustadz Ahmad</h3>
+        <p>Spesialisasi: Fiqih dan Aqidah</p>
+      </div>
+      
+      <div class="imam-profile-card">
+        <div class="imam-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <h3>Ustadz Budi</h3>
+        <p>Spesialisasi: Hadits dan Tafsir</p>
+      </div>
+      
+      <div class="imam-profile-card">
+        <div class="imam-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <h3>Ustadz Choirul</h3>
+        <p>Spesialisasi: Tafsir dan Dakwah</p>
+      </div>
+      
+      <div class="imam-profile-card">
+        <div class="imam-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <h3>Ustadz Dani</h3>
+        <p>Spesialisasi: Aqidah dan Akhlak</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Day tab switching
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabs = document.querySelectorAll('.day-tab');
+    const tables = document.querySelectorAll('.schedule-table-wrapper');
+    
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        const day = this.dataset.day;
+        
+        // Update active tab
+        tabs.forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Update active table
+        tables.forEach(table => {
+          table.classList.remove('active');
+          if (table.dataset.day === day) {
+            table.classList.add('active');
+          }
+        });
+      });
+    });
+  });
+</script>
+
+<%- include('partials/footer') %>

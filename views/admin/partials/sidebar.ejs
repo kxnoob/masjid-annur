@@ -1,0 +1,108 @@
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <i class="fas fa-mosque"></i>
+    </div>
+    <h2>Masjid Annur</h2>
+    <p>Admin Panel</p>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <ul>
+      <li class="<%= title === 'Dashboard Admin' ? 'active' : '' %>">
+        <a href="/admin">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="<%= title === 'Jadwal Imam' ? 'active' : '' %>">
+        <a href="/admin/imam-schedules">
+          <i class="fas fa-user-tie"></i>
+          <span>Jadwal Imam</span>
+        </a>
+      </li>
+      <li class="<%= title === 'Kelola Kajian' || title === 'Tambah Kajian' || title === 'Edit Kajian' ? 'active' : '' %>">
+        <a href="/admin/kajian">
+          <i class="fas fa-book-open"></i>
+          <span>Kajian</span>
+        </a>
+      </li>
+      <li class="<%= title === 'Pengumuman' || title === 'Tambah Pengumuman' || title === 'Edit Pengumuman' ? 'active' : '' %>">
+        <a href="/admin/announcements">
+          <i class="fas fa-bullhorn"></i>
+          <span>Pengumuman</span>
+        </a>
+      </li>
+      <li class="<%= title === 'Pesan Masuk' ? 'active' : '' %>">
+        <a href="/admin/messages">
+          <i class="fas fa-envelope"></i>
+          <span>Pesan</span>
+        </a>
+      </li>
+      <li class="dropdown-menu-item">
+        <a href="#" class="dropdown-toggle" onclick="toggleDropdown('konten-dropdown'); return false;">
+          <i class="fas fa-file-alt"></i>
+          <span>Konten Web</span>
+          <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+        </a>
+        <ul id="konten-dropdown" class="dropdown-nav" style="display: none; padding-left: 20px;">
+          <li class="<%= title === 'Konten Tentang' || title === 'Tambah Konten' || title === 'Edit Konten' ? 'active' : '' %>">
+            <a href="/admin/about-sections">
+              <i class="fas fa-info-circle"></i>
+              <span>Tentang</span>
+            </a>
+          </li>
+          <li class="<%= title === 'Pengurus Masjid' || title === 'Tambah Pengurus' || title === 'Edit Pengurus' ? 'active' : '' %>">
+            <a href="/admin/team-members">
+              <i class="fas fa-users"></i>
+              <span>Pengurus</span>
+            </a>
+          </li>
+          <li class="<%= title === 'Fasilitas' || title === 'Tambah Fasilitas' || title === 'Edit Fasilitas' ? 'active' : '' %>">
+            <a href="/admin/facilities">
+              <i class="fas fa-building"></i>
+              <span>Fasilitas</span>
+            </a>
+          </li>
+          <li class="<%= title === 'Galeri' || title === 'Tambah Gambar' || title === 'Edit Gambar' ? 'active' : '' %>">
+            <a href="/admin/gallery">
+              <i class="fas fa-images"></i>
+              <span>Galeri</span>
+            </a>
+          </li>
+          <li class="<%= title === 'Slider Beranda' || title === 'Tambah Slide' || title === 'Edit Slide' ? 'active' : '' %>">
+            <a href="/admin/hero-slides">
+              <i class="fas fa-sliders-h"></i>
+              <span>Slider</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="<%= title === 'Pengaturan' ? 'active' : '' %>">
+        <a href="/admin/settings">
+          <i class="fas fa-cog"></i>
+          <span>Pengaturan</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  
+  <div class="sidebar-footer">
+    <a href="/admin/logout" class="btn btn-logout">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Keluar</span>
+    </a>
+  </div>
+</aside>
+
+<script>
+  function toggleDropdown(id) {
+    const dropdown = document.getElementById(id);
+    if (dropdown.style.display === 'none') {
+      dropdown.style.display = 'block';
+    } else {
+      dropdown.style.display = 'none';
+    }
+  }
+</script>

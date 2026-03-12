@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-mosque"></i>
+      </div>
+      <h2>Masjid Annur</h2>
+      <p>Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="/admin">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/imam-schedules">
+            <i class="fas fa-user-tie"></i>
+            <span>Jadwal Imam</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/kajian">
+            <i class="fas fa-book-open"></i>
+            <span>Kajian</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="/admin/announcements">
+            <i class="fas fa-bullhorn"></i>
+            <span>Pengumuman</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/messages">
+            <i class="fas fa-envelope"></i>
+            <span>Pesan</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/settings">
+            <i class="fas fa-cog"></i>
+            <span>Pengaturan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="/admin/logout" class="btn btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="header-right">
+        <span class="user-name">
+          <i class="fas fa-user-circle"></i>
+          <%= typeof user !== 'undefined' && user ? user.name : 'Admin' %>
+        </span>
+        <a href="/" target="_blank" class="btn btn-view-site">
+          <i class="fas fa-external-link-alt"></i>
+          Lihat Website
+        </a>
+      </div>
+    </header>
+    
+    <!-- Content -->
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-bullhorn"></i> <%= title %></h1>
+        <p><%= typeof announcement !== 'undefined' && announcement ? 'Edit' : 'Tambah' %> pengumuman</p>
+      </div>
+      
+      <!-- Form -->
+      <div class="content-card">
+        <form id="announcementForm" class="admin-form">
+          <input type="hidden" id="announcementId" value="<%= typeof announcement !== 'undefined' && announcement ? announcement.id : '' %>">
+          
+          <div class="form-group">
+            <label for="title">Judul Pengumuman <span class="required">*</span></label>
+            <input type="text" id="title" name="title" class="form-control" 
+              value="<%= typeof announcement !== 'undefined' && announcement ? announcement.title : '' %>" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="content">Isi Pengumuman <span class="required">*</span></label>
+            <textarea id="content" name="content" class="form-control" rows="6" required><%= typeof announcement !== 'undefined' && announcement ? announcement.content : '' %></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="image_url">URL Gambar (opsional)</label>
+            <input type="url" id="image_url" name="image_url" class="form-control" 
+              value="<%= typeof announcement !== 'undefined' && announcement ? announcement.image_url : '' %>">
+            <small class="form-text">Masukkan URL gambar jika ada</small>
+          </div>
+          
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="is_active" name="is_active" 
+                <%= (typeof announcement === 'undefined' || !announcement || announcement.is_active) ? 'checked' : '' %>>
+              Aktif (tampilkan di website)
+            </label>
+          </div>
+          
+          <div class="form-actions">
+            <a href="/admin/announcements" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Simpan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    // Sidebar toggle
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    // Form submission
+    document.getElementById('announcementForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const id = document.getElementById('announcementId').value;
+      const data = {
+        title: document.getElementById('title').value,
+        content: document.getElementById('content').value,
+        image_url: document.getElementById('image_url').value || null,
+        is_active: document.getElementById('is_active').checked ? 1 : 0
+      };
+      
+      try {
+        const url = id ? `/api/announcements/${id}` : '/api/announcements';
+        const method = id ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          alert('Pengumuman berhasil disimpan!');
+          window.location.href = '/admin/announcements';
+        } else {
+          const result = await response.json();
+          alert('Gagal menyimpan: ' + result.error);
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>

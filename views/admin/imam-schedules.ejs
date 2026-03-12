@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-mosque"></i>
+      </div>
+      <h2>Masjid Annur</h2>
+      <p>Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="/admin">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="/admin/imam-schedules">
+            <i class="fas fa-user-tie"></i>
+            <span>Jadwal Imam</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/kajian">
+            <i class="fas fa-book-open"></i>
+            <span>Kajian</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/announcements">
+            <i class="fas fa-bullhorn"></i>
+            <span>Pengumuman</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/messages">
+            <i class="fas fa-envelope"></i>
+            <span>Pesan</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/settings">
+            <i class="fas fa-cog"></i>
+            <span>Pengaturan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="/admin/logout" class="btn btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="header-right">
+        <span class="user-name">
+          <i class="fas fa-user-circle"></i>
+          <%= typeof user !== 'undefined' && user ? user.name : 'Admin' %>
+        </span>
+        <a href="/" target="_blank" class="btn btn-view-site">
+          <i class="fas fa-external-link-alt"></i>
+          Lihat Website
+        </a>
+      </div>
+    </header>
+    
+    <!-- Content -->
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-user-tie"></i> Jadwal Imam</h1>
+        <p>Kelola jadwal imam untuk sholat wajib</p>
+      </div>
+      
+      <!-- Actions -->
+      <div class="actions-bar">
+        <button class="btn btn-primary" onclick="openModal()">
+          <i class="fas fa-plus"></i> Tambah Jadwal
+        </button>
+      </div>
+      
+      <!-- Schedules Table -->
+      <div class="content-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Hari</th>
+                <th>Sholat</th>
+                <th>Imam</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof schedules !== 'undefined' && schedules.length > 0) { %>
+                <% schedules.forEach(function(schedule) { %>
+                  <tr data-id="<%= schedule.id %>">
+                    <td><%= schedule.day_of_week %></td>
+                    <td><%= schedule.prayer_name %></td>
+                    <td><%= schedule.imam_name %></td>
+                    <td class="actions">
+                      <button class="btn btn-sm btn-warning" onclick="editSchedule(<%= schedule.id %>, '<%= schedule.prayer_name %>', '<%= schedule.imam_name %>', '<%= schedule.day_of_week %>')">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn btn-sm btn-danger" onclick="deleteSchedule(<%= schedule.id %>)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                <% }); %>
+              <% } else { %>
+                <tr>
+                  <td colspan="4" class="text-center">Belum ada jadwal imam</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Add/Edit Modal -->
+  <div class="modal" id="scheduleModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tambah Jadwal Imam</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="scheduleForm">
+          <input type="hidden" id="scheduleId" name="id">
+          
+          <div class="form-group">
+            <label for="day_of_week">Hari <span class="required">*</span></label>
+            <select id="day_of_week" name="day_of_week" class="form-control" required>
+              <% if (typeof days !== 'undefined') { %>
+                <% days.forEach(function(day) { %>
+                  <option value="<%= day %>"><%= day %></option>
+                <% }); %>
+              <% } %>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="prayer_name">Sholat <span class="required">*</span></label>
+            <select id="prayer_name" name="prayer_name" class="form-control" required>
+              <% if (typeof prayers !== 'undefined') { %>
+                <% prayers.forEach(function(prayer) { %>
+                  <option value="<%= prayer %>"><%= prayer %></option>
+                <% }); %>
+              <% } %>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="imam_name">Nama Imam <span class="required">*</span></label>
+            <input type="text" id="imam_name" name="imam_name" class="form-control" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="saveSchedule()">Simpan</button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Sidebar toggle
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    // Modal functions
+    function openModal() {
+      document.getElementById('modalTitle').textContent = 'Tambah Jadwal Imam';
+      document.getElementById('scheduleForm').reset();
+      document.getElementById('scheduleId').value = '';
+      document.getElementById('scheduleModal').classList.add('active');
+    }
+    
+    function editSchedule(id, prayer_name, imam_name, day_of_week) {
+      document.getElementById('modalTitle').textContent = 'Edit Jadwal Imam';
+      document.getElementById('scheduleId').value = id;
+      document.getElementById('prayer_name').value = prayer_name;
+      document.getElementById('imam_name').value = imam_name;
+      document.getElementById('day_of_week').value = day_of_week;
+      document.getElementById('scheduleModal').classList.add('active');
+    }
+    
+    function closeModal() {
+      document.getElementById('scheduleModal').classList.remove('active');
+    }
+    
+    async function saveSchedule() {
+      const form = document.getElementById('scheduleForm');
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData);
+      const id = data.id;
+      
+      try {
+        const url = id ? `/api/imam-schedules/${id}` : '/api/imam-schedules';
+        const method = id ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          alert('Jadwal imam berhasil disimpan!');
+          location.reload();
+        } else {
+          const result = await response.json();
+          alert('Gagal menyimpan: ' + result.error);
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    }
+    
+    async function deleteSchedule(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus jadwal ini?')) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/imam-schedules/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (response.ok) {
+          alert('Jadwal imam berhasil dihapus!');
+          location.reload();
+        } else {
+          alert('Gagal menghapus jadwal');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    }
+    
+    // Close modal on outside click
+    window.onclick = function(event) {
+      const modal = document.getElementById('scheduleModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

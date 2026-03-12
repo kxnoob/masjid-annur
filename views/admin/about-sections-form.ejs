@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <%- include('partials/sidebar') %>
+  
+  <main class="main-content">
+    <%- include('partials/header') %>
+    
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-file-alt"></i> <%= title %></h1>
+        <p><%= typeof section !== 'undefined' && section ? 'Edit' : 'Tambah' %> konten halaman tentang</p>
+      </div>
+      
+      <div class="content-card">
+        <form id="sectionForm" class="admin-form">
+          <input type="hidden" id="sectionId" value="<%= typeof section !== 'undefined' && section ? section.id : '' %>">
+          
+          <div class="form-group">
+            <label for="section_key">Key (identifier) <span class="required">*</span></label>
+            <input type="text" id="section_key" name="section_key" class="form-control" 
+              value="<%= typeof section !== 'undefined' && section ? section.section_key : '' %>" 
+              placeholder="contoh: history, vision, mission" required>
+            <small class="form-text">Key unik untuk mengidentifikasi konten ini</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="title">Judul <span class="required">*</span></label>
+            <input type="text" id="title" name="title" class="form-control" 
+              value="<%= typeof section !== 'undefined' && section ? section.title : '' %>" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="content">Konten <span class="required">*</span></label>
+            <textarea id="content" name="content" class="form-control" rows="6" required><%= typeof section !== 'undefined' && section ? section.content : '' %></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="image_url">URL Gambar</label>
+            <input type="url" id="image_url" name="image_url" class="form-control" 
+              value="<%= typeof section !== 'undefined' && section ? section.image_url : '' %>">
+            <small class="form-text">Masukkan URL gambar (opsional)</small>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="display_order">Urutan Tampil</label>
+              <input type="number" id="display_order" name="display_order" class="form-control" 
+                value="<%= typeof section !== 'undefined' && section ? section.display_order : '0' %>">
+            </div>
+            
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="is_active" name="is_active" 
+                  <%= (typeof section === 'undefined' || !section || section.is_active) ? 'checked' : '' %>>
+                Aktif
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <a href="/admin/about-sections" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Simpan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    document.getElementById('sectionForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const id = document.getElementById('sectionId').value;
+      const data = {
+        section_key: document.getElementById('section_key').value,
+        title: document.getElementById('title').value,
+        content: document.getElementById('content').value,
+        image_url: document.getElementById('image_url').value || null,
+        display_order: parseInt(document.getElementById('display_order').value) || 0,
+        is_active: document.getElementById('is_active').checked ? 1 : 0
+      };
+      
+      try {
+        const url = id ? `/api/about-sections/${id}` : '/api/about-sections';
+        const method = id ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          alert('Konten berhasil disimpan!');
+          window.location.href = '/admin/about-sections';
+        } else {
+          const result = await response.json();
+          alert('Gagal menyimpan: ' + result.error);
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>

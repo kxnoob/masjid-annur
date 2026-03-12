@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-mosque"></i>
+      </div>
+      <h2>Masjid Annur</h2>
+      <p>Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="/admin">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/imam-schedules">
+            <i class="fas fa-user-tie"></i>
+            <span>Jadwal Imam</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/kajian">
+            <i class="fas fa-book-open"></i>
+            <span>Kajian</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/announcements">
+            <i class="fas fa-bullhorn"></i>
+            <span>Pengumuman</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/messages">
+            <i class="fas fa-envelope"></i>
+            <span>Pesan</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="/admin/settings">
+            <i class="fas fa-cog"></i>
+            <span>Pengaturan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="/admin/logout" class="btn btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="header-right">
+        <span class="user-name">
+          <i class="fas fa-user-circle"></i>
+          <%= typeof user !== 'undefined' && user ? user.name : 'Admin' %>
+        </span>
+        <a href="/" target="_blank" class="btn btn-view-site">
+          <i class="fas fa-external-link-alt"></i>
+          Lihat Website
+        </a>
+      </div>
+    </header>
+    
+    <!-- Content -->
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-cog"></i> Pengaturan</h1>
+        <p>Kelola informasi masjid</p>
+      </div>
+      
+      <!-- Settings Form -->
+      <div class="content-card">
+        <form id="settingsForm" class="admin-form">
+          <h3>Informasi Umum</h3>
+          
+          <div class="form-group">
+            <label for="name">Nama Masjid</label>
+            <input type="text" id="name" name="name" class="form-control" 
+              value="<%= typeof info !== 'undefined' && info.name ? info.name : 'Masjid Annur' %>">
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Alamat</label>
+            <textarea id="address" name="address" class="form-control" rows="2"><%= typeof info !== 'undefined' && info.address ? info.address : '' %></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Telepon</label>
+              <input type="text" id="phone" name="phone" class="form-control" 
+                value="<%= typeof info !== 'undefined' && info.phone ? info.phone : '' %>">
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control" 
+                value="<%= typeof info !== 'undefined' && info.email ? info.email : '' %>">
+            </div>
+          </div>
+          
+          <hr>
+          <h3>Tentang Masjid</h3>
+          
+          <div class="form-group">
+            <label for="history">Sejarah Singkat</label>
+            <textarea id="history" name="history" class="form-control" rows="4"><%= typeof info !== 'undefined' && info.history ? info.history : '' %></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="vision">Visi</label>
+            <textarea id="vision" name="vision" class="form-control" rows="2"><%= typeof info !== 'undefined' && info.vision ? info.vision : '' %></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="mission">Misi</label>
+            <textarea id="mission" name="mission" class="form-control" rows="3"><%= typeof info !== 'undefined' && info.mission ? info.mission : '' %></textarea>
+          </div>
+          
+          <hr>
+          <h3>Lokasi (Koordinat)</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="latitude">Latitude</label>
+              <input type="text" id="latitude" name="latitude" class="form-control" 
+                value="<%= typeof info !== 'undefined' && info.latitude ? info.latitude : '' %>">
+            </div>
+            
+            <div class="form-group">
+              <label for="longitude">Longitude</label>
+              <input type="text" id="longitude" name="longitude" class="form-control" 
+                value="<%= typeof info !== 'undefined' && info.longitude ? info.longitude : '' %>">
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Simpan Pengaturan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    // Sidebar toggle
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    // Form submission
+    document.getElementById('settingsForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const fields = ['name', 'address', 'phone', 'email', 'history', 'vision', 'mission', 'latitude', 'longitude'];
+      
+      try {
+        for (const field of fields) {
+          const value = document.getElementById(field).value;
+          await fetch(`/api/masjid-info/${field}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ value })
+          });
+        }
+        
+        alert('Pengaturan berhasil disimpan!');
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>

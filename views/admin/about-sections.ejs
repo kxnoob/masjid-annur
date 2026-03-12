@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <%- include('partials/sidebar') %>
+  
+  <main class="main-content">
+    <%- include('partials/header') %>
+    
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-file-alt"></i> <%= title %></h1>
+        <p>Kelola konten halaman Tentang Masjid</p>
+      </div>
+      
+      <div class="actions-bar">
+        <a href="/admin/about-sections/form" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Tambah Konten
+        </a>
+      </div>
+      
+      <div class="content-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Judul</th>
+                <th>Konten</th>
+                <th>Gambar</th>
+                <th>Urutan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof sections !== 'undefined' && sections.length > 0) { %>
+                <% sections.forEach(function(section) { %>
+                  <tr data-id="<%= section.id %>">
+                    <td><%= section.section_key %></td>
+                    <td><%= section.title %></td>
+                    <td><%= section.content.substring(0, 50) %>...</td>
+                    <td>
+                      <% if (section.image_url) { %>
+                        <img src="<%= section.image_url %>" alt="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                      <% } else { %>
+                        <span class="text-muted">-</span>
+                      <% } %>
+                    </td>
+                    <td><%= section.display_order %></td>
+                    <td>
+                      <span class="badge <%= section.is_active ? 'badge-success' : 'badge-secondary' %>">
+                        <%= section.is_active ? 'Aktif' : 'Nonaktif' %>
+                      </span>
+                    </td>
+                    <td class="actions">
+                      <a href="/admin/about-sections/form?id=<%= section.id %>" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                      </a>
+                      <button class="btn btn-sm btn-danger" onclick="deleteSection(<%= section.id %>)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                <% }); %>
+              <% } else { %>
+                <tr>
+                  <td colspan="7" class="text-center">Belum ada konten</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    async function deleteSection(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus konten ini?')) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/about-sections/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (response.ok) {
+          alert('Konten berhasil dihapus!');
+          location.reload();
+        } else {
+          alert('Gagal menghapus konten');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    }
+  </script>
+</body>
+</html>

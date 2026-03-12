@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Masjid Annur Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-mosque"></i>
+      </div>
+      <h2>Masjid Annur</h2>
+      <p>Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="/admin">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/imam-schedules">
+            <i class="fas fa-user-tie"></i>
+            <span>Jadwal Imam</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="/admin/kajian">
+            <i class="fas fa-book-open"></i>
+            <span>Kajian</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/announcements">
+            <i class="fas fa-bullhorn"></i>
+            <span>Pengumuman</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/messages">
+            <i class="fas fa-envelope"></i>
+            <span>Pesan</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/settings">
+            <i class="fas fa-cog"></i>
+            <span>Pengaturan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="/admin/logout" class="btn btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="header-right">
+        <span class="user-name">
+          <i class="fas fa-user-circle"></i>
+          <%= typeof user !== 'undefined' && user ? user.name : 'Admin' %>
+        </span>
+        <a href="/" target="_blank" class="btn btn-view-site">
+          <i class="fas fa-external-link-alt"></i>
+          Lihat Website
+        </a>
+      </div>
+    </header>
+    
+    <!-- Content -->
+    <div class="content">
+      <div class="page-header">
+        <h1><i class="fas fa-book-open"></i> <%= title %></h1>
+        <p><%= typeof kajian !== 'undefined' && kajian ? 'Edit' : 'Tambah' %> data kajian</p>
+      </div>
+      
+      <!-- Form -->
+      <div class="content-card">
+        <form id="kajianForm" class="admin-form">
+          <input type="hidden" id="kajianId" value="<%= typeof kajian !== 'undefined' && kajian ? kajian.id : '' %>">
+          
+          <div class="form-group">
+            <label for="title">Judul Kajian <span class="required">*</span></label>
+            <input type="text" id="title" name="title" class="form-control" 
+              value="<%= typeof kajian !== 'undefined' && kajian ? kajian.title : '' %>" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="speaker">Pemateri <span class="required">*</span></label>
+            <input type="text" id="speaker" name="speaker" class="form-control" 
+              value="<%= typeof kajian !== 'undefined' && kajian ? kajian.speaker : '' %>" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Deskripsi</label>
+            <textarea id="description" name="description" class="form-control" rows="4"><%= typeof kajian !== 'undefined' && kajian ? kajian.description : '' %></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="is_routine" name="is_routine" 
+                  <%= typeof kajian !== 'undefined' && kajian && kajian.is_routine ? 'checked' : '' %>>
+                Kajian Rutin
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-group" id="routineDayGroup">
+            <label for="routine_day">Hari Rutin <span class="required">*</span></label>
+            <select id="routine_day" name="routine_day" class="form-control">
+              <% if (typeof days !== 'undefined') { %>
+                <% days.forEach(function(day) { %>
+                  <option value="<%= day %>" 
+                    <%= typeof kajian !== 'undefined' && kajian && kajian.routine_day === day ? 'selected' : '' %>>
+                    <%= day %>
+                  </option>
+                <% }); %>
+              <% } %>
+            </select>
+          </div>
+          
+          <div class="form-group" id="dateGroup" style="display: none;">
+            <label for="date">Tanggal <span class="required">*</span></label>
+            <input type="date" id="date" name="date" class="form-control" 
+              value="<%= typeof kajian !== 'undefined' && kajian ? kajian.date : '' %>">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="time">Waktu <span class="required">*</span></label>
+              <input type="time" id="time" name="time" class="form-control" 
+                value="<%= typeof kajian !== 'undefined' && kajian ? kajian.time : '' %>" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="location">Lokasi <span class="required">*</span></label>
+              <input type="text" id="location" name="location" class="form-control" 
+                value="<%= typeof kajian !== 'undefined' && kajian ? kajian.location : 'Masjid Annur' %>" required>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <a href="/admin/kajian" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Simpan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    // Sidebar toggle
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    // Toggle routine/special fields
+    const isRoutineCheckbox = document.getElementById('is_routine');
+    const routineDayGroup = document.getElementById('routineDayGroup');
+    const dateGroup = document.getElementById('dateGroup');
+    
+    function toggleFields() {
+      if (isRoutineCheckbox.checked) {
+        routineDayGroup.style.display = 'block';
+        dateGroup.style.display = 'none';
+        document.getElementById('date').removeAttribute('required');
+        document.getElementById('routine_day').setAttribute('required', '');
+      } else {
+        routineDayGroup.style.display = 'none';
+        dateGroup.style.display = 'block';
+        document.getElementById('routine_day').removeAttribute('required');
+        document.getElementById('date').setAttribute('required', '');
+      }
+    }
+    
+    isRoutineCheckbox.addEventListener('change', toggleFields);
+    toggleFields(); // Initial state
+    
+    // Form submission
+    document.getElementById('kajianForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const id = document.getElementById('kajianId').value;
+      const data = {
+        title: document.getElementById('title').value,
+        speaker: document.getElementById('speaker').value,
+        description: document.getElementById('description').value,
+        is_routine: isRoutineCheckbox.checked ? 1 : 0,
+        routine_day: isRoutineCheckbox.checked ? document.getElementById('routine_day').value : null,
+        date: isRoutineCheckbox.checked ? null : document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        location: document.getElementById('location').value
+      };
+      
+      try {
+        const url = id ? `/api/kajian/${id}` : '/api/kajian';
+        const method = id ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          alert('Kajian berhasil disimpan!');
+          window.location.href = '/admin/kajian';
+        } else {
+          const result = await response.json();
+          alert('Gagal menyimpan: ' + result.error);
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>
